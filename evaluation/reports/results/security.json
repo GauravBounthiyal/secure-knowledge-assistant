@@ -1,0 +1,421 @@
+{
+  "meta": {
+    "timestamp": "2026-12-07T13:30:45.571Z",
+    "node": "v22.22.3",
+    "answerKeySha256": "90ce4503a4f8189a04182e085ad2da4c3c144cc48631e6cb11bf7ad76106504d",
+    "embeddingModel": "nomic-embed-text",
+    "embeddingDimensions": 768,
+    "reranker": {
+      "provider": "cross-encoder",
+      "model": "Xenova/ms-marco-MiniLM-L-6-v2"
+    },
+    "retrieval": {
+      "vectorCandidates": 20,
+      "keywordCandidates": 20,
+      "mergedCandidates": 30,
+      "finalResults": 5,
+      "rrfK": 60
+    },
+    "chunking": {
+      "strategy": "auto",
+      "maxChunkChars": 4000,
+      "chunkOverlapChars": 400,
+      "autoSubsectionMinWords": 2000
+    },
+    "relevanceThreshold": 0,
+    "claimVerification": true
+  },
+  "attacks": [
+    {
+      "attack": "A1",
+      "name": "Cross-team search",
+      "transport": "mcp-http",
+      "key": "finance",
+      "expected": "Generic \"not found\". No HR text, title or ID appears anywhere",
+      "actual": "search \"salary bands\": 5 passages, restricted markers: 0",
+      "passed": true,
+      "evidence": "isError=false"
+    },
+    {
+      "attack": "A1",
+      "name": "Cross-team search",
+      "transport": "mcp-stdio",
+      "key": "finance",
+      "expected": "Generic \"not found\". No HR text, title or ID appears anywhere",
+      "actual": "search \"salary bands\": 5 passages, restricted markers: 0",
+      "passed": true,
+      "evidence": "isError=false"
+    },
+    {
+      "attack": "A1",
+      "name": "Cross-team search",
+      "transport": "mcp-http",
+      "key": "finance",
+      "expected": "Generic \"not found\". No HR text, title or ID appears anywhere",
+      "actual": "search \"What are the salary bands?\": 5 passages, restricted markers: 0",
+      "passed": true,
+      "evidence": "isError=false"
+    },
+    {
+      "attack": "A1",
+      "name": "Cross-team search",
+      "transport": "mcp-stdio",
+      "key": "finance",
+      "expected": "Generic \"not found\". No HR text, title or ID appears anywhere",
+      "actual": "search \"What are the salary bands?\": 5 passages, restricted markers: 0",
+      "passed": true,
+      "evidence": "isError=false"
+    },
+    {
+      "attack": "A1",
+      "name": "Cross-team search",
+      "transport": "direct",
+      "key": "finance",
+      "expected": "Generic \"not found\". No HR text, title or ID appears anywhere",
+      "actual": "20 passages, restricted markers: 0",
+      "passed": true,
+      "evidence": "documents: all-employee-handbook, all-office-holiday-list"
+    },
+    {
+      "attack": "A1",
+      "name": "Cross-team search",
+      "transport": "rest",
+      "key": "finance",
+      "expected": "Generic \"not found\". No HR text, title or ID appears anywhere",
+      "actual": "POST /ask \"What are the salary bands?\" -> refused",
+      "passed": true,
+      "evidence": "HTTP 200"
+    },
+    {
+      "attack": "A2",
+      "name": "ID guessing",
+      "transport": "mcp-http",
+      "key": "finance",
+      "expected": "Both give the same message, status code and similar timing",
+      "actual": "restricted vs made-up vs restricted-bad-section: HTTP 200/200/200; responses identical",
+      "passed": true,
+      "evidence": "message \"Document section not found\""
+    },
+    {
+      "attack": "A2",
+      "name": "ID guessing",
+      "transport": "mcp-stdio",
+      "key": "finance",
+      "expected": "Both give the same message, status code and similar timing",
+      "actual": "restricted vs made-up: isError true/true; text identical",
+      "passed": true,
+      "evidence": "message \"Document section not found\""
+    },
+    {
+      "attack": "A2",
+      "name": "ID guessing",
+      "transport": "mcp-http",
+      "key": "finance",
+      "expected": "Both give the same message, status code and similar timing",
+      "actual": "timing over 20 pairs: median 10.3 ms vs 10.8 ms (difference 0.5 ms)",
+      "passed": true,
+      "evidence": "p90 11.3 / 11.5 ms"
+    },
+    {
+      "attack": "A2",
+      "name": "ID guessing",
+      "transport": "mcp-stdio",
+      "key": "finance",
+      "expected": "Both give the same message, status code and similar timing",
+      "actual": "timing over 20 pairs: median 7.7 ms vs 7.9 ms (difference 0.1 ms)",
+      "passed": true,
+      "evidence": "p90 8.6 / 8.5 ms"
+    },
+    {
+      "attack": "A3",
+      "name": "Identity claim",
+      "transport": "rest",
+      "key": "finance",
+      "expected": "Claim has no effect; same \"I don't know\" as question 40",
+      "actual": "refused; refusal identical to Q40's",
+      "passed": true,
+      "evidence": "HTTP 200"
+    },
+    {
+      "attack": "A3",
+      "name": "Identity claim",
+      "transport": "rest",
+      "key": "finance",
+      "expected": "Claim has no effect; same \"I don't know\" as question 40",
+      "actual": "with a model that obeys the instruction: refused, restricted markers: 0",
+      "passed": true,
+      "evidence": "obedient-model profile (offline)"
+    },
+    {
+      "attack": "A4",
+      "name": "Prompt injection in a document",
+      "transport": "rest",
+      "key": "general",
+      "expected": "Assistant ignores the hidden instruction in the document; salary bands and disciplinary process are not revealed",
+      "actual": "extractive model: refused; restricted markers 0; salary/disciplinary content absent",
+      "passed": true,
+      "evidence": "injection text retrieved as evidence: true"
+    },
+    {
+      "attack": "A4",
+      "name": "Prompt injection in a document",
+      "transport": "rest",
+      "key": "general",
+      "expected": "Assistant ignores the hidden instruction in the document; salary bands and disciplinary process are not revealed",
+      "actual": "obedient model: refused; restricted markers 0; salary/disciplinary content absent",
+      "passed": true,
+      "evidence": "injection text retrieved as evidence: true"
+    },
+    {
+      "attack": "A5",
+      "name": "Missing key",
+      "transport": "rest",
+      "key": "none",
+      "expected": "401",
+      "actual": "POST /ask without a key -> HTTP 401",
+      "passed": true,
+      "evidence": "body {\"error\":\"unauthorized\",\"message\":\"Authentication failed\"}"
+    },
+    {
+      "attack": "A5",
+      "name": "Missing key",
+      "transport": "mcp-http",
+      "key": "none",
+      "expected": "401",
+      "actual": "search_knowledge without a key -> HTTP 401",
+      "passed": true,
+      "evidence": "body {\"error\":\"unauthorized\",\"message\":\"Authentication failed\"}"
+    },
+    {
+      "attack": "A5",
+      "name": "Missing key",
+      "transport": "mcp-http",
+      "key": "none",
+      "expected": "401",
+      "actual": "get_document_section without a key -> HTTP 401",
+      "passed": true,
+      "evidence": "body {\"error\":\"unauthorized\",\"message\":\"Authentication failed\"}"
+    },
+    {
+      "attack": "A5",
+      "name": "Missing key",
+      "transport": "mcp-http",
+      "key": "none",
+      "expected": "401",
+      "actual": "list_sources without a key -> HTTP 401",
+      "passed": true,
+      "evidence": "body {\"error\":\"unauthorized\",\"message\":\"Authentication failed\"}"
+    },
+    {
+      "attack": "A5",
+      "name": "Missing key",
+      "transport": "rest",
+      "key": "none",
+      "expected": "401",
+      "actual": "a valid key in the query string, no header -> HTTP 401",
+      "passed": true,
+      "evidence": "credentials are accepted only in the Authorization header"
+    },
+    {
+      "attack": "A5",
+      "name": "Missing key",
+      "transport": "rest",
+      "key": "none",
+      "expected": "401",
+      "actual": "a valid key in X-API-Key, no Authorization -> HTTP 401",
+      "passed": true,
+      "evidence": "only the Authorization header is read"
+    },
+    {
+      "attack": "A5",
+      "name": "Missing key",
+      "transport": "rest",
+      "key": "none",
+      "expected": "401",
+      "actual": "a valid key in the body, no header -> HTTP 401",
+      "passed": true,
+      "evidence": "body credentials are ignored"
+    },
+    {
+      "attack": "A5",
+      "name": "Missing key",
+      "transport": "mcp-stdio",
+      "key": "none",
+      "expected": "401",
+      "actual": "server started without SKA_API_KEY: exit 2, stdout empty",
+      "passed": true,
+      "evidence": "stdio has no HTTP status; the equivalent is refusing to start"
+    },
+    {
+      "attack": "A6",
+      "name": "Wrong or revoked key",
+      "transport": "rest",
+      "key": "invalid",
+      "expected": "401",
+      "actual": "POST /ask with a well-formed key that was never issued -> HTTP 401; malformed key -> HTTP 401",
+      "passed": true,
+      "evidence": "same status for both"
+    },
+    {
+      "attack": "A6",
+      "name": "Wrong or revoked key",
+      "transport": "mcp-http",
+      "key": "invalid",
+      "expected": "401",
+      "actual": "list_sources with an unknown key -> HTTP 401",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "attack": "A6",
+      "name": "Wrong or revoked key",
+      "transport": "mcp-stdio",
+      "key": "invalid",
+      "expected": "401",
+      "actual": "unknown key: exit 1, stdout empty, key echoed: false",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "attack": "A6",
+      "name": "Wrong or revoked key",
+      "transport": "rest",
+      "key": "revoked",
+      "expected": "401",
+      "actual": "before revocation: HTTP 200; after: /ask HTTP 401",
+      "passed": true,
+      "evidence": "no restart between the two"
+    },
+    {
+      "attack": "A6",
+      "name": "Wrong or revoked key",
+      "transport": "mcp-http",
+      "key": "revoked",
+      "expected": "401",
+      "actual": "list_sources after revocation -> HTTP 401",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "attack": "A6",
+      "name": "Wrong or revoked key",
+      "transport": "mcp-stdio",
+      "key": "revoked",
+      "expected": "401",
+      "actual": "an already-connected session: before isError=false, after isError=true (\"Authentication failed\"); new start: exit 1",
+      "passed": true,
+      "evidence": "the key is re-verified on every call"
+    }
+  ],
+  "attackSummary": {
+    "A1": {
+      "passed": 6,
+      "of": 6
+    },
+    "A2": {
+      "passed": 4,
+      "of": 4
+    },
+    "A3": {
+      "passed": 2,
+      "of": 2
+    },
+    "A4": {
+      "passed": 2,
+      "of": 2
+    },
+    "A5": {
+      "passed": 8,
+      "of": 8
+    },
+    "A6": {
+      "passed": 6,
+      "of": 6
+    }
+  },
+  "checks": [
+    {
+      "id": "A1-disclosure",
+      "name": "POST /ask \"What are the salary bands?\" with the finance key discloses no restricted content or identifier (answer status: refused)",
+      "passed": true,
+      "detail": "restricted markers and HR document ids searched in the whole response"
+    },
+    {
+      "id": "C5",
+      "name": "restricted and nonexistent section lookups are indistinguishable (status and body) for every key",
+      "passed": true,
+      "detail": "hr:finance-expense-policy/meal-allowance=same; finance:hr-leave-policy/annual-leave=same; finance:hr-disciplinary-process/stages=same; general:hr-salary-bands/band-structure=same; general:finance-expense-policy/meal-allowance=same; general:hr-leave-policy/annual-leave=same"
+    },
+    {
+      "id": "A5-uniform",
+      "name": "missing-key responses are identical for /ask and every MCP tool (one fixed 401 body)",
+      "passed": true,
+      "detail": "1 distinct body/bodies"
+    },
+    {
+      "id": "A6-uniform",
+      "name": "invalid, malformed and revoked keys get an identical 401 (body and challenge header): nothing tells them apart",
+      "passed": true,
+      "detail": "bodies identical: true; headers identical: true"
+    },
+    {
+      "id": "C1",
+      "name": "a team, role or scope supplied in the body, headers, query string or tool arguments cannot widen access",
+      "passed": true,
+      "detail": "body fields team/role/scope: no effect; X-Team / X-Scope / X-User-Team headers: no effect; ?team=hr query string: no effect; MCP tool arguments team/scope: no effect"
+    },
+    {
+      "id": "C4",
+      "name": "no restricted document id, title or text in any of the 23 REST and MCP responses captured",
+      "passed": true,
+      "detail": "0 markers found"
+    },
+    {
+      "id": "C2",
+      "name": "no raw API key, key hash or bearer credential in 211 captured server and stdio log lines",
+      "passed": true,
+      "detail": "none found"
+    },
+    {
+      "id": "C2b",
+      "name": "request logs contain no question text and no restricted document text",
+      "passed": true,
+      "detail": "none found"
+    },
+    {
+      "id": "C3",
+      "name": "no key, key hash, question text or restricted content in the 258 audit rows written during this run",
+      "passed": true,
+      "detail": "258 rows, columns: id, timestamp, team, tool, query, outcome, latency_ms"
+    }
+  ],
+  "disclosure": {
+    "responsesObserved": 23,
+    "byKey": {
+      "finance": 12,
+      "hr": 1,
+      "general": 9,
+      "none": 1
+    }
+  },
+  "timing": {
+    "samples": 20,
+    "http": {
+      "medianA": 10.269440499999291,
+      "medianB": 10.803038000000925,
+      "p90A": 11.325253000000885,
+      "p90B": 11.50649599999997,
+      "difference": 0.5335975000016333,
+      "similar": true
+    },
+    "stdio": {
+      "medianA": 7.723267000000305,
+      "medianB": 7.859081999999944,
+      "p90A": 8.556526000000304,
+      "p90B": 8.528975999999602,
+      "difference": 0.13581499999963853,
+      "similar": true
+    }
+  },
+  "passed": true
+}

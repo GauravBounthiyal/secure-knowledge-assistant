@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+.git
+.env
+.env.*
+!.env.example
+*.log
+
+# The evaluation answer key must never end up in an image (and therefore never be ingestible).
+evaluation
+tests

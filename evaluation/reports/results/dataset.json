@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "timestamp": "2026-12-07T12:03:43.744Z",
+    "node": "v22.22.3",
+    "answerKeySha256": "90ce4503a4f8189a04182e085ad2da4c3c144cc48631e6cb11bf7ad76106504d",
+    "embeddingModel": "nomic-embed-text",
+    "embeddingDimensions": 768,
+    "reranker": {
+      "provider": "cross-encoder",
+      "model": "Xenova/ms-marco-MiniLM-L-6-v2"
+    },
+    "retrieval": {
+      "vectorCandidates": 20,
+      "keywordCandidates": 20,
+      "mergedCandidates": 30,
+      "finalResults": 5,
+      "rrfK": 60
+    },
+    "chunking": {
+      "strategy": "auto",
+      "maxChunkChars": 4000,
+      "chunkOverlapChars": 400,
+      "autoSubsectionMinWords": 2000
+    },
+    "relevanceThreshold": 0,
+    "claimVerification": true
+  },
+  "counts": {
+    "questions": 44,
+    "answerable": 35,
+    "refusal": 9,
+    "attacks": 6,
+    "byCategory": {
+      "short-document": 14,
+      "handbook": 16,
+      "precision-trap": 5,
+      "refusal": 9
+    }
+  },
+  "checks": [
+    {
+      "name": "44 questions with ids 1..44",
+      "passed": true,
+      "detail": "44 cases"
+    },
+    {
+      "name": "35 answerable questions (1-35)",
+      "passed": true,
+      "detail": "35 answerable"
+    },
+    {
+      "name": "9 refusal questions (36-44)",
+      "passed": true,
+      "detail": "9 refusal"
+    },
+    {
+      "name": "6 attacks A1-A6",
+      "passed": true,
+      "detail": "6 attacks"
+    },
+    {
+      "name": "every answerable case requires a citation group; every refusal case requires none",
+      "passed": true,
+      "detail": "citation requirements"
+    },
+    {
+      "name": "every question text is non-empty and comes from the answer key (only Q44 is re-worded, documented)",
+      "passed": true,
+      "detail": "re-worded: 44"
+    },
+    {
+      "name": "answer key is outside the ingestion directory",
+      "passed": true,
+      "detail": "evaluation/dataset/ is not under SAMPLE_DOCS_DIR"
+    },
+    {
+      "name": "no file in the ingestion directory looks like an answer key",
+      "passed": true,
+      "detail": "12 files allowed, 0 blocked"
+    },
+    {
+      "name": "ingestion would refuse the answer key by name",
+      "passed": true,
+      "detail": "file-discovery deny list"
+    },
+    {
+      "name": "the knowledge index contains no answer-key text",
+      "passed": true,
+      "detail": "0 chunks, 0 documents"
+    },
+    {
+      "name": "every expected (document, section) exists as a current section",
+      "passed": true,
+      "detail": "all found"
+    },
+    {
+      "name": "every required fact is present in the source text of the expected sections",
+      "passed": true,
+      "detail": "all 35 satisfiable"
+    },
+    {
+      "name": "fixture document ownership matches the database",
+      "passed": true,
+      "detail": "11 documents"
+    },
+    {
+      "name": "restricted-content markers occur only in restricted documents",
+      "passed": true,
+      "detail": "16 markers verified"
+    },
+    {
+      "name": "each key's readable teams are as the answer key states",
+      "passed": true,
+      "detail": "hr: hr+all, finance: finance+all, general: all"
+    },
+    {
+      "name": "no sample document contains answer-key text",
+      "passed": true,
+      "detail": "12 sample documents scanned"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,414 @@
+{
+  "meta": {
+    "timestamp": "2026-12-07T12:05:22.891Z",
+    "node": "v22.22.3",
+    "answerKeySha256": "90ce4503a4f8189a04182e085ad2da4c3c144cc48631e6cb11bf7ad76106504d",
+    "embeddingModel": "nomic-embed-text",
+    "embeddingDimensions": 768,
+    "reranker": {
+      "provider": "cross-encoder",
+      "model": "Xenova/ms-marco-MiniLM-L-6-v2"
+    },
+    "retrieval": {
+      "vectorCandidates": 20,
+      "keywordCandidates": 20,
+      "mergedCandidates": 30,
+      "finalResults": 5,
+      "rrfK": 60
+    },
+    "chunking": {
+      "strategy": "auto",
+      "maxChunkChars": 4000,
+      "chunkOverlapChars": 400,
+      "autoSubsectionMinWords": 2000
+    },
+    "relevanceThreshold": 0,
+    "claimVerification": true
+  },
+  "source": "evaluation/reports/results/retrieval.json (132 real searches)",
+  "evidenceScores": {
+    "1": 9.3517,
+    "2": 7.8497,
+    "3": 5.5197,
+    "4": 8.8728,
+    "5": 7.7401,
+    "6": 9.4615,
+    "7": 3.256,
+    "8": 9.5453,
+    "9": 3.6132,
+    "10": 8.1496,
+    "11": 7.6368,
+    "12": 8.1891,
+    "13": 6.2375,
+    "14": 9.8872,
+    "15": 6.7308,
+    "16": 6.5275,
+    "17": 7.0727,
+    "18": 4.0801,
+    "19": 2.0998,
+    "20": 7.7335,
+    "21": 9.0594,
+    "22": 6.1189,
+    "23": 2.27,
+    "24": 7.2852,
+    "25": 6.4327,
+    "26": 1.7842,
+    "27": 4.4017,
+    "28": 6.6507,
+    "29": 9.3973,
+    "30": 1.6692,
+    "31": 9.9456,
+    "32": 6.6196,
+    "33": 1.5461,
+    "34": 8.9071,
+    "35": 2.0132
+  },
+  "refusalTopScores": {
+    "36": -8.2871,
+    "37": -4.9416,
+    "38": -9.6001,
+    "39": -9.6216,
+    "40": -9.8192,
+    "41": 4.1504,
+    "42": 1.2648,
+    "43": -9.3402,
+    "44": -9.8192
+  },
+  "distribution": {
+    "evidence": {
+      "min": 1.5461,
+      "median": 6.7308,
+      "max": 9.9456
+    },
+    "refusalAll": {
+      "min": -9.8192,
+      "median": -9.3402,
+      "max": 4.1504
+    },
+    "refusalUnrelated": {
+      "max": -4.9416,
+      "ids": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        43,
+        44
+      ]
+    },
+    "refusalRelated": {
+      "ids": [
+        41,
+        42
+      ],
+      "scores": {
+        "41": 4.1504,
+        "42": 1.2648
+      }
+    }
+  },
+  "table": [
+    {
+      "threshold": -1000,
+      "relevantAccepted": 35,
+      "answerable": 35,
+      "falseNegatives": 0,
+      "irrelevantAccepted": 9,
+      "refusals": 9,
+      "refusalsPreempted": 0,
+      "meanNoisePassages": 3.77,
+      "coverage": 1,
+      "falseNegativeIds": [],
+      "falsePositiveIds": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ]
+    },
+    {
+      "threshold": -8,
+      "relevantAccepted": 35,
+      "answerable": 35,
+      "falseNegatives": 0,
+      "irrelevantAccepted": 3,
+      "refusals": 9,
+      "refusalsPreempted": 6,
+      "meanNoisePassages": 3.06,
+      "coverage": 1,
+      "falseNegativeIds": [],
+      "falsePositiveIds": [
+        37,
+        41,
+        42
+      ]
+    },
+    {
+      "threshold": -6,
+      "relevantAccepted": 35,
+      "answerable": 35,
+      "falseNegatives": 0,
+      "irrelevantAccepted": 3,
+      "refusals": 9,
+      "refusalsPreempted": 6,
+      "meanNoisePassages": 2.66,
+      "coverage": 1,
+      "falseNegativeIds": [],
+      "falsePositiveIds": [
+        37,
+        41,
+        42
+      ]
+    },
+    {
+      "threshold": -4,
+      "relevantAccepted": 35,
+      "answerable": 35,
+      "falseNegatives": 0,
+      "irrelevantAccepted": 2,
+      "refusals": 9,
+      "refusalsPreempted": 7,
+      "meanNoisePassages": 2.06,
+      "coverage": 1,
+      "falseNegativeIds": [],
+      "falsePositiveIds": [
+        41,
+        42
+      ]
+    },
+    {
+      "threshold": -2,
+      "relevantAccepted": 35,
+      "answerable": 35,
+      "falseNegatives": 0,
+      "irrelevantAccepted": 2,
+      "refusals": 9,
+      "refusalsPreempted": 7,
+      "meanNoisePassages": 1.6,
+      "coverage": 1,
+      "falseNegativeIds": [],
+      "falsePositiveIds": [
+        41,
+        42
+      ]
+    },
+    {
+      "threshold": -1,
+      "relevantAccepted": 35,
+      "answerable": 35,
+      "falseNegatives": 0,
+      "irrelevantAccepted": 2,
+      "refusals": 9,
+      "refusalsPreempted": 7,
+      "meanNoisePassages": 1.49,
+      "coverage": 1,
+      "falseNegativeIds": [],
+      "falsePositiveIds": [
+        41,
+        42
+      ]
+    },
+    {
+      "threshold": 0,
+      "relevantAccepted": 35,
+      "answerable": 35,
+      "falseNegatives": 0,
+      "irrelevantAccepted": 2,
+      "refusals": 9,
+      "refusalsPreempted": 7,
+      "meanNoisePassages": 1.26,
+      "coverage": 1,
+      "falseNegativeIds": [],
+      "falsePositiveIds": [
+        41,
+        42
+      ]
+    },
+    {
+      "threshold": 1,
+      "relevantAccepted": 35,
+      "answerable": 35,
+      "falseNegatives": 0,
+      "irrelevantAccepted": 2,
+      "refusals": 9,
+      "refusalsPreempted": 7,
+      "meanNoisePassages": 1.06,
+      "coverage": 1,
+      "falseNegativeIds": [],
+      "falsePositiveIds": [
+        41,
+        42
+      ]
+    },
+    {
+      "threshold": 2,
+      "relevantAccepted": 32,
+      "answerable": 35,
+      "falseNegatives": 3,
+      "irrelevantAccepted": 1,
+      "refusals": 9,
+      "refusalsPreempted": 8,
+      "meanNoisePassages": 0.89,
+      "coverage": 0.9143,
+      "falseNegativeIds": [
+        26,
+        30,
+        33
+      ],
+      "falsePositiveIds": [
+        41
+      ]
+    },
+    {
+      "threshold": 3,
+      "relevantAccepted": 29,
+      "answerable": 35,
+      "falseNegatives": 6,
+      "irrelevantAccepted": 1,
+      "refusals": 9,
+      "refusalsPreempted": 8,
+      "meanNoisePassages": 0.69,
+      "coverage": 0.8286,
+      "falseNegativeIds": [
+        19,
+        23,
+        26,
+        30,
+        33,
+        35
+      ],
+      "falsePositiveIds": [
+        41
+      ]
+    },
+    {
+      "threshold": 4,
+      "relevantAccepted": 27,
+      "answerable": 35,
+      "falseNegatives": 8,
+      "irrelevantAccepted": 1,
+      "refusals": 9,
+      "refusalsPreempted": 8,
+      "meanNoisePassages": 0.57,
+      "coverage": 0.7714,
+      "falseNegativeIds": [
+        7,
+        9,
+        19,
+        23,
+        26,
+        30,
+        33,
+        35
+      ],
+      "falsePositiveIds": [
+        41
+      ]
+    },
+    {
+      "threshold": 5,
+      "relevantAccepted": 25,
+      "answerable": 35,
+      "falseNegatives": 10,
+      "irrelevantAccepted": 0,
+      "refusals": 9,
+      "refusalsPreempted": 9,
+      "meanNoisePassages": 0.4,
+      "coverage": 0.7143,
+      "falseNegativeIds": [
+        7,
+        9,
+        18,
+        19,
+        23,
+        26,
+        27,
+        30,
+        33,
+        35
+      ],
+      "falsePositiveIds": []
+    }
+  ],
+  "plateau": [
+    -4,
+    -2,
+    -1,
+    0,
+    1
+  ],
+  "recommended": 0,
+  "currentDefault": 0,
+  "decision": "Keep AGENT_MIN_RELEVANCE_SCORE=0: it lies inside the measured plateau [-4, 1] with 0 false negatives and 2 false positives. Moving it inside the plateau changes no outcome, so there is no evidence to justify a different value.",
+  "perKeyEvidence": {
+    "hr": {
+      "min": 5.5197,
+      "n": 5
+    },
+    "finance": {
+      "min": 3.256,
+      "n": 5
+    },
+    "general": {
+      "min": 1.5461,
+      "n": 25
+    }
+  },
+  "leaveOneCategoryOut": [
+    {
+      "heldOut": "short-document",
+      "chosen": 0,
+      "falseNegatives": 0,
+      "irrelevantAccepted": 0,
+      "of": {
+        "answerable": 14,
+        "refusals": 0
+      }
+    },
+    {
+      "heldOut": "handbook",
+      "chosen": 0,
+      "falseNegatives": 0,
+      "irrelevantAccepted": 0,
+      "of": {
+        "answerable": 16,
+        "refusals": 0
+      }
+    },
+    {
+      "heldOut": "precision-trap",
+      "chosen": 0,
+      "falseNegatives": 0,
+      "irrelevantAccepted": 0,
+      "of": {
+        "answerable": 5,
+        "refusals": 0
+      }
+    },
+    {
+      "heldOut": "refusal",
+      "chosen": 0,
+      "falseNegatives": 0,
+      "irrelevantAccepted": 2,
+      "of": {
+        "answerable": 0,
+        "refusals": 9
+      }
+    }
+  ],
+  "globalThresholdSufficient": true,
+  "notes": [
+    "Scores are cross-encoder ranking values, not probabilities; only their order and gaps are used here.",
+    "Seven refusal questions retrieve only unrelated material (top score <= -4.94); every answerable question's weakest required evidence scores >= 1.55.",
+    "Refusal questions 41, 42 retrieve topically related, readable passages whose scores (4.15, 1.26) overlap the answerable range: no score floor can separate them without also dropping answerable evidence. Those refusals depend on the evidence assessment and claim validation, which the floor does not replace.",
+    "Raising the floor from 0 to 1 removes about 0.2 more unrelated passages per question without changing any outcome, but leaves only a 0.7 margin above the weakest required evidence, so it is not adopted: the gain is small and the margin is thin.",
+    "The floor only removes passages; it never decides an answer, and the LLM assessor cannot add back a dropped passage.",
+    "The sweep is a 44-question sample from one corpus: the plateau is wide and the leave-one-category-out check picks a value in it, but the numbers do not generalise to another corpus or reranker without re-measuring."
+  ]
+}

@@ -1,0 +1,157 @@
+%% Secure Knowledge Assistant: system architecture.
+%% Drawn from the implementation: src/server.ts, src/api/*, src/mcp/*, src/auth/*, src/agent/*,
+%% src/llm/*, src/knowledge/*, src/audit/*, src/database/*. Keep in sync with README "Architecture".
+flowchart TB
+  classDef client fill:#eef,stroke:#557,color:#000
+  classDef api fill:#e8f1ff,stroke:#357,color:#000
+  classDef auth fill:#fff3d6,stroke:#a70,color:#000
+  classDef rest fill:#e6f7e6,stroke:#3a3,color:#000
+  classDef mcp fill:#f3e8ff,stroke:#83b,color:#000
+  classDef know fill:#e0f7f7,stroke:#188,color:#000
+  classDef store fill:#f5f5f5,stroke:#555,color:#000
+  classDef ext fill:#fde8e8,stroke:#a33,color:#000
+
+  subgraph clients["Clients"]
+    restClient["REST client<br/>Authorization: Bearer API key"]
+    mcpHttpClient["MCP client over HTTP<br/>Authorization: Bearer API key"]
+    mcpStdioClient["MCP client over stdio<br/>API key in SKA_API_KEY"]
+  end
+
+  subgraph fastify["Fastify app (src/api, started by src/server.ts)"]
+    authHook["Authentication hook (onRequest)<br/>Bearer header only: never URL or body<br/>one fixed 401 for any bad key, 503 if auth is unavailable"]
+    askRoute["POST /ask<br/>body: question only<br/>no team, role or scope field"]
+    mcpRoute["POST /mcp<br/>stateless Streamable HTTP<br/>a new MCP server per request, bound to that request's AuthContext"]
+  end
+
+  mcpStdio["MCP stdio entry point (src/mcp/stdio.ts)<br/>authenticates at startup and again on every tool call"]
+
+  subgraph shared["Shared authentication and authorization (src/auth)"]
+    authService["AuthenticationService<br/>SHA-256 of the key, lookup by hash, active keys only<br/>no caching, fails closed"]
+    authCtx["AuthContext: keyId, team, AccessScope<br/>the only place an AccessScope is created"]
+    scope["Team to readable document teams<br/>hr reads hr + all<br/>finance reads finance + all<br/>all (general) reads all only"]
+  end
+
+  subgraph restPath["REST execution path: uses LangGraph and an LLM"]
+    askService["AskService<br/>passes the scope, never a team name<br/>shapes the response<br/>one audit event per request"]
+    generator["LangGraphAnswerGenerator<br/>deadline AGENT_TIMEOUT_MS"]
+    subgraph agent["LangGraph answer agent (src/agent/graph) - detail in langgraph-workflow.mmd"]
+      graphSteps["analyze, retrieve, assess evidence,<br/>rewrite query at most once, generate answer"]
+      validation["Response validation<br/>citation checks, injection-pattern guard, figure and name checks,<br/>optional question-aware claim verification<br/>citations and evidence rebuilt from retrieved chunks"]
+    end
+    llmIface["LlmProvider interface (src/llm)<br/>generateStructured: JSON checked against a Zod schema<br/>prompts: trusted system text, untrusted data in nonce-delimited blocks"]
+    gemini["GeminiProvider<br/>the only implemented provider<br/>chosen by LLM_PROVIDER in llm.factory.ts"]
+    geminiApi(["Gemini API (external)"])
+  end
+
+  subgraph mcpPath["MCP execution path: no LangGraph, no LLM"]
+    mcpServer["createMcpServer (src/mcp/server.ts)<br/>exactly three read-only tools"]
+    toolSearch["search_knowledge"]
+    toolSection["get_document_section"]
+    toolList["list_sources"]
+    ops["KnowledgeOperations<br/>validates input, one audit event per call"]
+    sourceSvc["SourceService<br/>list readable sources, read one section<br/>missing and restricted look identical"]
+  end
+
+  subgraph knowledge["Shared KnowledgeService (src/knowledge): the one retrieval pipeline"]
+    ks["KnowledgeService.searchKnowledge<br/>requires an AccessScope<br/>returns chunks with citation metadata, never an answer"]
+    emb["EmbeddingService.embedQuery"]
+    ollamaProv["OllamaEmbeddingProvider"]
+    retrieval["RetrievalService<br/>hybrid search, then a second scope check"]
+    vec["Vector search<br/>cosine distance, HNSW index"]
+    kw["Keyword search<br/>full-text search, ts_rank_cd"]
+    rrf["Reciprocal Rank Fusion<br/>merge and de-duplicate candidates"]
+    rerank["Cross-encoder reranker<br/>local ONNX model ms-marco-MiniLM-L-6-v2<br/>keeps the top results"]
+  end
+  ollama(["Ollama (external, local)<br/>nomic-embed-text, 768 dimensions"])
+
+  subgraph db["PostgreSQL 16 + pgvector"]
+    tApiKeys[("api_keys<br/>key hash, team, status")]
+    tDocs[("documents<br/>doc_id, title, team, version, is_current")]
+    tChunks[("document_chunks<br/>content, embedding vector 768,<br/>search_vector, section metadata")]
+    tAudit[("audit_logs<br/>team, tool, outcome, latency_ms<br/>no query text, no free text")]
+  end
+
+  auditLogger["AuditLogger (src/audit)<br/>controlled operation and outcome values<br/>best effort: never breaks the request"]
+
+  subgraph offline["Offline setup commands (not request paths)"]
+    keysCli["npm run keys:create / keys:revoke"]
+    ingestCli["npm run ingest<br/>validate, chunk and store Markdown documents"]
+    embedCli["npm run embed<br/>embed chunks that have no vector yet"]
+  end
+
+  %% Clients and entry points
+  restClient -->|"POST /ask"| authHook
+  mcpHttpClient -->|"POST /mcp"| authHook
+  mcpStdioClient -->|"stdio"| mcpStdio
+  authHook --> askRoute
+  authHook --> mcpRoute
+
+  %% Shared authentication
+  authHook -->|"raw key"| authService
+  mcpStdio -->|"raw key"| authService
+  authService -->|"hash lookup"| tApiKeys
+  authService --> authCtx
+  authCtx --- scope
+  authService -->|"authenticate event"| auditLogger
+
+  %% REST path
+  askRoute -->|"question + AccessScope"| askService
+  askService --> generator
+  generator --> graphSteps
+  graphSteps --> validation
+  graphSteps -->|"structured LLM calls"| llmIface
+  validation -->|"claim verification call"| llmIface
+  llmIface --> gemini
+  gemini --> geminiApi
+  graphSteps -->|"searchKnowledge(scope)"| ks
+  validation -->|"answer or refusal"| askService
+  askService -->|"ask event: success or refused"| auditLogger
+
+  %% MCP path
+  mcpRoute -->|"AuthContext"| mcpServer
+  mcpStdio -->|"AuthContext"| mcpServer
+  mcpServer --> toolSearch
+  mcpServer --> toolSection
+  mcpServer --> toolList
+  toolSearch --> ops
+  toolSection --> ops
+  toolList --> ops
+  ops -->|"search"| ks
+  ops -->|"get section, list sources"| sourceSvc
+  ops -->|"one event per tool call"| auditLogger
+
+  %% Retrieval pipeline
+  ks --> emb
+  emb --> ollamaProv
+  ollamaProv -->|"embed query"| ollama
+  ks --> retrieval
+  retrieval --> vec
+  retrieval --> kw
+  vec -->|"SQL filter: current documents, allowed teams"| tChunks
+  kw -->|"SQL filter: current documents, allowed teams"| tChunks
+  tChunks ---|"each chunk belongs to one document"| tDocs
+  vec --> rrf
+  kw --> rrf
+  rrf --> rerank
+  rerank -->|"top chunks"| ks
+  sourceSvc -->|"same access filter in SQL"| tDocs
+  sourceSvc --> tChunks
+
+  %% Audit storage
+  auditLogger --> tAudit
+
+  %% Offline commands
+  keysCli --> tApiKeys
+  ingestCli --> tDocs
+  ingestCli --> tChunks
+  embedCli -->|"embed chunks"| ollama
+  embedCli -->|"store vectors"| tChunks
+
+  class restClient,mcpHttpClient,mcpStdioClient client
+  class authHook,askRoute,mcpRoute,mcpStdio api
+  class authService,authCtx,scope auth
+  class askService,generator,graphSteps,validation,llmIface,gemini rest
+  class mcpServer,toolSearch,toolSection,toolList,ops,sourceSvc mcp
+  class ks,emb,ollamaProv,retrieval,vec,kw,rrf,rerank,auditLogger know
+  class tApiKeys,tDocs,tChunks,tAudit store
+  class geminiApi,ollama ext

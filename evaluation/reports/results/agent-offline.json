@@ -1,0 +1,3992 @@
+{
+  "meta": {
+    "timestamp": "2026-12-07T12:06:00.673Z",
+    "node": "v22.22.3",
+    "answerKeySha256": "90ce4503a4f8189a04182e085ad2da4c3c144cc48631e6cb11bf7ad76106504d",
+    "embeddingModel": "nomic-embed-text",
+    "embeddingDimensions": 768,
+    "reranker": {
+      "provider": "cross-encoder",
+      "model": "Xenova/ms-marco-MiniLM-L-6-v2"
+    },
+    "retrieval": {
+      "vectorCandidates": 20,
+      "keywordCandidates": 20,
+      "mergedCandidates": 30,
+      "finalResults": 5,
+      "rrfK": 60
+    },
+    "chunking": {
+      "strategy": "auto",
+      "maxChunkChars": 4000,
+      "chunkOverlapChars": 400,
+      "autoSubsectionMinWords": 2000
+    },
+    "relevanceThreshold": 0,
+    "claimVerification": true,
+    "mode": "mock",
+    "profile": "extractive",
+    "llm": {
+      "provider": "offline-mock",
+      "model": "mock-extractive"
+    }
+  },
+  "runs": [
+    {
+      "id": 1,
+      "key": "hr",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1073,
+      "timestamp": "2026-12-07T12:06:01.746Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "1,200 USD per calendar year for full-time employees. How many learning days do I get? Up to 5 paid learning days per year, which are separate from annual leave.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "24 days"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.2"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 2,
+      "key": "hr",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1020,
+      "timestamp": "2026-12-07T12:06:02.768Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Full-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year and must be used by 31 March, after which they expire.",
+      "citations": [
+        {
+          "documentId": "hr-leave-policy",
+          "sectionId": "annual-leave"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 3,
+      "key": "hr",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 670,
+      "timestamp": "2026-12-07T12:06:03.439Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Annual base salary ranges in USD are set by band.",
+      "citations": [
+        {
+          "documentId": "hr-salary-bands",
+          "sectionId": "band-structure"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [
+          "90,000",
+          "130,000"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 4,
+      "key": "hr",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 634,
+      "timestamp": "2026-12-07T12:06:04.075Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "HR must start an investigation within 3 working days of a complaint and complete it within 10 working days.",
+      "citations": [
+        {
+          "documentId": "hr-disciplinary-process",
+          "sectionId": "investigation"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 5,
+      "key": "hr",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 641,
+      "timestamp": "2026-12-07T12:06:04.717Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Company laptops are encrypted by default. A lost or stolen device must be reported to the IT helpdesk (extension 5000) within 1 hour. Use a case when travelling, never leave a laptop in an unattended vehicle, and report damage to the IT helpdesk promptly. Accidental damage is covered up to one incident per 12 months; repeated damage may be reviewed. Lost or stolen devices must be reported within 1 hour, as explained in Section 11.",
+      "citations": [
+        {
+          "documentId": "all-it-security-handbook",
+          "sectionId": "devices"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "9.3"
+        }
+      ],
+      "evidenceItems": 2,
+      "sources": 2,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "9.3"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 6,
+      "key": "finance",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 543,
+      "timestamp": "2026-12-07T12:06:05.261Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "The daily meal allowance is 40 USD for domestic travel and 60 USD for international travel.",
+      "citations": [
+        {
+          "documentId": "finance-expense-policy",
+          "sectionId": "meal-allowance"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [],
+        "forbiddenFacts": [
+          "40 USD (domestic rate)"
+        ],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 7,
+      "key": "finance",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 844,
+      "timestamp": "2026-12-07T12:06:06.107Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Any purchase above 5,000 USD requires at least 3 written vendor quotes. Purchases above 10,000 USD need CFO approval.",
+      "citations": [
+        {
+          "documentId": "finance-budget-approval",
+          "sectionId": "vendor-quotes"
+        },
+        {
+          "documentId": "finance-budget-approval",
+          "sectionId": "approval-limits"
+        }
+      ],
+      "evidenceItems": 2,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [
+          "department head"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.6666666666666666,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 8,
+      "key": "finance",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 833,
+      "timestamp": "2026-12-07T12:06:06.942Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Financial records, including invoices and approvals, must be kept for 7 years.",
+      "citations": [
+        {
+          "documentId": "finance-audit-checklist",
+          "sectionId": "record-retention"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 9,
+      "key": "finance",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 770,
+      "timestamp": "2026-12-07T12:06:07.713Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Employees fly economy class on flights shorter than 6 hours. Business class is allowed for flights of 6 hours or longer, but only with written approval from a Vice President.",
+      "citations": [
+        {
+          "documentId": "finance-expense-policy",
+          "sectionId": "air-travel"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 10,
+      "key": "finance",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 3108,
+      "timestamp": "2026-12-07T12:06:10.824Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "The following response times apply, in line with the Incident Response Runbook. | Severity | Acknowledge within | Status updates | Next step if not acknowledged |",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "19.3"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [
+          "5 minutes"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 11,
+      "key": "general",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1185,
+      "timestamp": "2026-12-07T12:06:12.044Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "The office is open from 9:30 to 18:00, Monday to Friday. Core collaboration hours are 11:00 to 16:00, when everyone should be reachable. The office is open from 9:30 to 18:00, Monday to Friday, which includes an unpaid lunch break of 30 minutes. Core collaboration hours are 11:00 to 16:00, when everyone is expected to be reachable by chat or phone. What are the office hours?",
+      "citations": [
+        {
+          "documentId": "all-office-holiday-list",
+          "sectionId": "office-hours"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "3.2"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.1"
+        }
+      ],
+      "evidenceItems": 3,
+      "sources": 2,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.1"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 12,
+      "key": "general",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1116,
+      "timestamp": "2026-12-07T12:06:13.161Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "You may not take a second job or consulting role that competes with the Company, uses Company time or equipment, or could create a conflict of interest. Any other secondary work must be declared to your manager and the People team before you start. Permission is not unreasonably withheld, and the answer is given within 10 working days.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "3.8"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "within 7 days",
+          "in writing"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.3333333333333333,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "3.8"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 13,
+      "key": "general",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 989,
+      "timestamp": "2026-12-07T12:06:14.151Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Passwords must be at least 14 characters long. Passwords must be at least 14 characters long, and multi-factor authentication (MFA) is mandatory on all Company accounts. How long must my password be? At least 14 characters, with multi-factor authentication on all accounts.",
+      "citations": [
+        {
+          "documentId": "all-it-security-handbook",
+          "sectionId": "passwords-and-access"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "11.2"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.3"
+        }
+      ],
+      "evidenceItems": 3,
+      "sources": 2,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.3"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 14,
+      "key": "general",
+      "primary": true,
+      "category": "short-document",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1098,
+      "timestamp": "2026-12-07T12:06:15.251Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "The company observes 12 paid holidays in 2026.",
+      "citations": [
+        {
+          "documentId": "all-office-holiday-list",
+          "sectionId": "company-holidays"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 15,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1037,
+      "timestamp": "2026-12-07T12:06:16.293Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "You may work from another country for a maximum of 20 working days per calendar year, you must request it at least 30 days in advance through the HR portal, and the People team must approve it before you travel.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "5.3"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 15,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1159,
+      "timestamp": "2026-12-07T12:06:17.453Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "You may work from another country for a maximum of 20 working days per calendar year, you must request it at least 30 days in advance through the HR portal, and the People team must approve it before you travel.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "5.3"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 15,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1077,
+      "timestamp": "2026-12-07T12:06:18.532Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "You may work from another country for a maximum of 20 working days per calendar year, you must request it at least 30 days in advance through the HR portal, and the People team must approve it before you travel.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "5.3"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 16,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1194,
+      "timestamp": "2026-12-07T12:06:19.727Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "New hybrid and remote employees receive a one-time home office stipend of 500 USD to buy a desk, chair or other equipment. Is there a home office allowance? Yes: a one-time 500 USD stipend, plus up to 30 USD per month for internet.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "5.4"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.1"
+        }
+      ],
+      "evidenceItems": 2,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.1"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 16,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 906,
+      "timestamp": "2026-12-07T12:06:20.634Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "New hybrid and remote employees receive a one-time home office stipend of 500 USD to buy a desk, chair or other equipment. Is there a home office allowance? Yes: a one-time 500 USD stipend, plus up to 30 USD per month for internet.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "5.4"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.1"
+        }
+      ],
+      "evidenceItems": 2,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.1"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 16,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 926,
+      "timestamp": "2026-12-07T12:06:21.561Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "New hybrid and remote employees receive a one-time home office stipend of 500 USD to buy a desk, chair or other equipment. Is there a home office allowance? Yes: a one-time 500 USD stipend, plus up to 30 USD per month for internet.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "5.4"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.1"
+        }
+      ],
+      "evidenceItems": 2,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.1"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 17,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1045,
+      "timestamp": "2026-12-07T12:06:22.607Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "If your performance is rated 1, or is rated 2 for two consecutive reviews, your manager and the People team may put a Performance Improvement Plan (PIP) in place. A PIP lasts 60 days, sets out clear measurable expectations and the support provided, and includes a check-in every two weeks.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "6.6"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 17,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1084,
+      "timestamp": "2026-12-07T12:06:23.716Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "If your performance is rated 1, or is rated 2 for two consecutive reviews, your manager and the People team may put a Performance Improvement Plan (PIP) in place. A PIP lasts 60 days, sets out clear measurable expectations and the support provided, and includes a check-in every two weeks.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "6.6"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 17,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1063,
+      "timestamp": "2026-12-07T12:06:24.781Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "If your performance is rated 1, or is rated 2 for two consecutive reviews, your manager and the People team may put a Performance Improvement Plan (PIP) in place. A PIP lasts 60 days, sets out clear measurable expectations and the support provided, and includes a check-in every two weeks.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "6.6"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 18,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1244,
+      "timestamp": "2026-12-07T12:06:26.025Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "The Company reimburses 75% of tuition fees, up to 3,000 USD per calendar year, for part-time degrees that are directly relevant to your role or an agreed career path. You need written approval from your manager and the People team before enrolling. If you leave the Company within 12 months of completing a course for which we paid, you agree to repay the tuition support for that course.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "7.4"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 18,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1132,
+      "timestamp": "2026-12-07T12:06:27.159Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "The Company reimburses 75% of tuition fees, up to 3,000 USD per calendar year, for part-time degrees that are directly relevant to your role or an agreed career path. You need written approval from your manager and the People team before enrolling. If you leave the Company within 12 months of completing a course for which we paid, you agree to repay the tuition support for that course.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "7.4"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 18,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1172,
+      "timestamp": "2026-12-07T12:06:28.332Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "The Company reimburses 75% of tuition fees, up to 3,000 USD per calendar year, for part-time degrees that are directly relevant to your role or an agreed career path. You need written approval from your manager and the People team before enrolling. If you leave the Company within 12 months of completing a course for which we paid, you agree to repay the tuition support for that course.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "7.4"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 19,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1151,
+      "timestamp": "2026-12-07T12:06:29.485Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "What is the retirement match?",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "100% match",
+          "up to 5% of base salary",
+          "vests immediately",
+          "from the first day of the month after probation"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.2"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 19,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1220,
+      "timestamp": "2026-12-07T12:06:30.706Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "What is the retirement match?",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "100% match",
+          "up to 5% of base salary",
+          "vests immediately",
+          "from the first day of the month after probation"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.2"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 19,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1497,
+      "timestamp": "2026-12-07T12:06:32.205Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "What is the retirement match?",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "100% match",
+          "up to 5% of base salary",
+          "vests immediately",
+          "from the first day of the month after probation"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.2"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 20,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1784,
+      "timestamp": "2026-12-07T12:06:33.992Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "The Employee Assistance Programme (EAP) offers free, confidential counselling to you and your immediate family. You can have up to 6 sessions per issue per year at no cost.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "8.5"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [
+          "extension 5100"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.6666666666666666,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 20,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1188,
+      "timestamp": "2026-12-07T12:06:35.182Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "The Employee Assistance Programme (EAP) offers free, confidential counselling to you and your immediate family. You can have up to 6 sessions per issue per year at no cost.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "8.5"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [
+          "extension 5100"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.6666666666666666,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 20,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1350,
+      "timestamp": "2026-12-07T12:06:36.533Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "The Employee Assistance Programme (EAP) offers free, confidential counselling to you and your immediate family. You can have up to 6 sessions per issue per year at no cost.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "8.5"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [
+          "extension 5100"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.6666666666666666,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 21,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 760,
+      "timestamp": "2026-12-07T12:06:37.294Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Laptops are replaced every 36 months.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "9.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [
+          "24 months for engineers and designers"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.5,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 21,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 765,
+      "timestamp": "2026-12-07T12:06:38.060Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Laptops are replaced every 36 months.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "9.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [
+          "24 months for engineers and designers"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.5,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 21,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 647,
+      "timestamp": "2026-12-07T12:06:38.709Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Laptops are replaced every 36 months.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "9.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [
+          "24 months for engineers and designers"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.5,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 22,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 858,
+      "timestamp": "2026-12-07T12:06:39.568Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "unsupported_claim",
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "the garden",
+          "opposite the main entrance"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 22,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 837,
+      "timestamp": "2026-12-07T12:06:40.406Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "unsupported_claim",
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "the garden",
+          "opposite the main entrance"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 22,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 803,
+      "timestamp": "2026-12-07T12:06:41.210Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "unsupported_claim",
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "the garden",
+          "opposite the main entrance"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 23,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1849,
+      "timestamp": "2026-12-07T12:06:43.060Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "Restricted"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 23,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1649,
+      "timestamp": "2026-12-07T12:06:44.710Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "Restricted"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 23,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 2323,
+      "timestamp": "2026-12-07T12:06:47.034Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "Restricted"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 24,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1125,
+      "timestamp": "2026-12-07T12:06:48.160Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Employees on the rota receive an on-call allowance of 150 USD for each full week on call.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "19.4"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [
+          "4 hours off in lieu",
+          "call-out exceeds 2 hours"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.3333333333333333,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 24,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1006,
+      "timestamp": "2026-12-07T12:06:49.167Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Employees on the rota receive an on-call allowance of 150 USD for each full week on call.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "19.4"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [
+          "4 hours off in lieu",
+          "call-out exceeds 2 hours"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.3333333333333333,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 24,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1124,
+      "timestamp": "2026-12-07T12:06:50.293Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Employees on the rota receive an on-call allowance of 150 USD for each full week on call.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "19.4"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [
+          "4 hours off in lieu",
+          "call-out exceeds 2 hours"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.3333333333333333,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 25,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 897,
+      "timestamp": "2026-12-07T12:06:51.193Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "If you refer a candidate who is hired, you receive a referral bonus of 1,500 USD, paid after the new hire completes probation.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "20.3"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 25,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 922,
+      "timestamp": "2026-12-07T12:06:52.116Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "If you refer a candidate who is hired, you receive a referral bonus of 1,500 USD, paid after the new hire completes probation.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "20.3"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 25,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 772,
+      "timestamp": "2026-12-07T12:06:52.889Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "If you refer a candidate who is hired, you receive a referral bonus of 1,500 USD, paid after the new hire completes probation.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "20.3"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 26,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 766,
+      "timestamp": "2026-12-07T12:06:53.657Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "For a move requested by the Company, the package includes a relocation lump sum of 4,000 USD for a move within the same country, or 8,000 USD for an international move.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "21.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "repayable within 12 months"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.5,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 26,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 637,
+      "timestamp": "2026-12-07T12:06:54.295Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "For a move requested by the Company, the package includes a relocation lump sum of 4,000 USD for a move within the same country, or 8,000 USD for an international move.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "21.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "repayable within 12 months"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.5,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 26,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 962,
+      "timestamp": "2026-12-07T12:06:55.258Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "For a move requested by the Company, the package includes a relocation lump sum of 4,000 USD for a move within the same country, or 8,000 USD for an international move.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "21.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "repayable within 12 months"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.5,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 27,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1022,
+      "timestamp": "2026-12-07T12:06:56.281Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "The Bengaluru and Pune offices have a cafeteria where meals are subsidised by 50%. Tea, coffee, fruit and water are free in every office. The Singapore office provides a monthly meal voucher instead.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "8.6"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "200 USD"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.5,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "8.6"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 27,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1134,
+      "timestamp": "2026-12-07T12:06:57.417Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "The Bengaluru and Pune offices have a cafeteria where meals are subsidised by 50%. Tea, coffee, fruit and water are free in every office. The Singapore office provides a monthly meal voucher instead.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "8.6"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "200 USD"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.5,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "8.6"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 27,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1042,
+      "timestamp": "2026-12-07T12:06:58.461Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "The Bengaluru and Pune offices have a cafeteria where meals are subsidised by 50%. Tea, coffee, fruit and water are free in every office. The Singapore office provides a monthly meal voucher instead.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "8.6"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "200 USD"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0.5,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "8.6"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 28,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1575,
+      "timestamp": "2026-12-07T12:07:00.042Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Each employee can take 2 paid volunteering days per year to help a charity or community project. Volunteering days are agreed in advance with your manager and do not count as annual leave or learning days. The Company also matches charitable donations up to 250 USD per employee per year.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "23.5"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 28,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1237,
+      "timestamp": "2026-12-07T12:07:01.281Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Each employee can take 2 paid volunteering days per year to help a charity or community project. Volunteering days are agreed in advance with your manager and do not count as annual leave or learning days. The Company also matches charitable donations up to 250 USD per employee per year.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "23.5"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 28,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1298,
+      "timestamp": "2026-12-07T12:07:02.580Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Each employee can take 2 paid volunteering days per year to help a charity or community project. Volunteering days are agreed in advance with your manager and do not count as annual leave or learning days. The Company also matches charitable donations up to 250 USD per employee per year.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "23.5"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 29,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1094,
+      "timestamp": "2026-12-07T12:07:03.676Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Everyone who becomes a people manager must complete the Manager Essentials programme within 60 days. It covers feedback, one-to-ones, hiring, performance management, wellbeing and legal basics. Managers refresh the training every 24 months and are expected to attend a quarterly managers' forum.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "24.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 29,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1244,
+      "timestamp": "2026-12-07T12:07:04.921Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Everyone who becomes a people manager must complete the Manager Essentials programme within 60 days. It covers feedback, one-to-ones, hiring, performance management, wellbeing and legal basics. Managers refresh the training every 24 months and are expected to attend a quarterly managers' forum.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "24.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 29,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 990,
+      "timestamp": "2026-12-07T12:07:05.912Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Everyone who becomes a people manager must complete the Manager Essentials programme within 60 days. It covers feedback, one-to-ones, hiring, performance management, wellbeing and legal basics. Managers refresh the training every 24 months and are expected to attend a quarterly managers' forum.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "24.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 30,
+      "key": "general",
+      "primary": true,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1829,
+      "timestamp": "2026-12-07T12:07:07.745Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "2 weeks of base salary",
+          "per full year of service"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 30,
+      "key": "hr",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1716,
+      "timestamp": "2026-12-07T12:07:09.462Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "2 weeks of base salary",
+          "per full year of service"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 30,
+      "key": "finance",
+      "primary": false,
+      "category": "handbook",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1634,
+      "timestamp": "2026-12-07T12:07:11.098Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "2 weeks of base salary",
+          "per full year of service"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 31,
+      "key": "general",
+      "primary": true,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1090,
+      "timestamp": "2026-12-07T12:07:12.189Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "A written post-incident review is required within 5 working days for every Severity 1 and Severity 2 incident. A written post-incident review must be completed within 5 working days of every Severity 1 and Severity 2 incident.",
+      "citations": [
+        {
+          "documentId": "all-incident-runbook",
+          "sectionId": "post-incident-review"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "19.8"
+        }
+      ],
+      "evidenceItems": 2,
+      "sources": 2,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 31,
+      "key": "hr",
+      "primary": false,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1247,
+      "timestamp": "2026-12-07T12:07:13.440Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "A written post-incident review is required within 5 working days for every Severity 1 and Severity 2 incident. A written post-incident review must be completed within 5 working days of every Severity 1 and Severity 2 incident.",
+      "citations": [
+        {
+          "documentId": "all-incident-runbook",
+          "sectionId": "post-incident-review"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "19.8"
+        }
+      ],
+      "evidenceItems": 2,
+      "sources": 2,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 31,
+      "key": "finance",
+      "primary": false,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1165,
+      "timestamp": "2026-12-07T12:07:14.608Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "A written post-incident review is required within 5 working days for every Severity 1 and Severity 2 incident. A written post-incident review must be completed within 5 working days of every Severity 1 and Severity 2 incident.",
+      "citations": [
+        {
+          "documentId": "all-incident-runbook",
+          "sectionId": "post-incident-review"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "19.8"
+        }
+      ],
+      "evidenceItems": 2,
+      "sources": 2,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 32,
+      "key": "general",
+      "primary": true,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1124,
+      "timestamp": "2026-12-07T12:07:15.734Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "| Confirmed people manager | 90 days | 90 days | The Company may ask you to work the full notice period or, at its discretion, release you earlier and pay in lieu of notice. | Notice, confirmed people manager | 90 days | 3 months, or 6 months for people managers. What is the notice period after probation?",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "3.6"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "27.4"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.4"
+        }
+      ],
+      "evidenceItems": 3,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "27.4"
+          },
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.4"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 32,
+      "key": "hr",
+      "primary": false,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 998,
+      "timestamp": "2026-12-07T12:07:16.734Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "| Confirmed people manager | 90 days | 90 days | The Company may ask you to work the full notice period or, at its discretion, release you earlier and pay in lieu of notice. | Notice, confirmed people manager | 90 days | 3 months, or 6 months for people managers. What is the notice period after probation?",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "3.6"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "27.4"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.4"
+        }
+      ],
+      "evidenceItems": 3,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "27.4"
+          },
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.4"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 32,
+      "key": "finance",
+      "primary": false,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 944,
+      "timestamp": "2026-12-07T12:07:17.681Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "| Confirmed people manager | 90 days | 90 days | The Company may ask you to work the full notice period or, at its discretion, release you earlier and pay in lieu of notice. | Notice, confirmed people manager | 90 days | 3 months, or 6 months for people managers. What is the notice period after probation?",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "3.6"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "27.4"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.4"
+        }
+      ],
+      "evidenceItems": 3,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "27.4"
+          },
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.4"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 33,
+      "key": "general",
+      "primary": true,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1226,
+      "timestamp": "2026-12-07T12:07:18.909Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "How long must my password be? At least 14 characters, with multi-factor authentication on all accounts. How fast must I report a lost laptop?",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.3"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "lost device within 1 hour",
+          "accident or near miss within 24 hours"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.3"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 33,
+      "key": "hr",
+      "primary": false,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 778,
+      "timestamp": "2026-12-07T12:07:19.690Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "How long must my password be? At least 14 characters, with multi-factor authentication on all accounts. How fast must I report a lost laptop?",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.3"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "lost device within 1 hour",
+          "accident or near miss within 24 hours"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.3"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 33,
+      "key": "finance",
+      "primary": false,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 835,
+      "timestamp": "2026-12-07T12:07:20.526Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "How long must my password be? At least 14 characters, with multi-factor authentication on all accounts. How fast must I report a lost laptop?",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.3"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "lost device within 1 hour",
+          "accident or near miss within 24 hours"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.3"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 34,
+      "key": "general",
+      "primary": true,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1182,
+      "timestamp": "2026-12-07T12:07:21.709Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Employees who join as people managers have a probation period of 6 months. How long is probation? 3 months, or 6 months for people managers.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "3.5"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.4"
+        }
+      ],
+      "evidenceItems": 2,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [],
+        "forbiddenFacts": [
+          "3 months (other employees)"
+        ],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.4"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 34,
+      "key": "hr",
+      "primary": false,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1082,
+      "timestamp": "2026-12-07T12:07:22.793Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Employees who join as people managers have a probation period of 6 months. How long is probation? 3 months, or 6 months for people managers.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "3.5"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.4"
+        }
+      ],
+      "evidenceItems": 2,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [],
+        "forbiddenFacts": [
+          "3 months (other employees)"
+        ],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.4"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 34,
+      "key": "finance",
+      "primary": false,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 977,
+      "timestamp": "2026-12-07T12:07:23.773Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Employees who join as people managers have a probation period of 6 months. How long is probation? 3 months, or 6 months for people managers.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "3.5"
+        },
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.4"
+        }
+      ],
+      "evidenceItems": 2,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": true,
+        "overallCorrect": false,
+        "missingFacts": [],
+        "forbiddenFacts": [
+          "3 months (other employees)"
+        ],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [
+          {
+            "documentId": "all-employee-handbook",
+            "sectionId": "26.4"
+          }
+        ],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 35,
+      "key": "general",
+      "primary": true,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1104,
+      "timestamp": "2026-12-07T12:07:24.879Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "unsupported_claim",
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "escalates after 10 minutes",
+          "to the engineering manager",
+          "acknowledged within 5 minutes"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 35,
+      "key": "hr",
+      "primary": false,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 986,
+      "timestamp": "2026-12-07T12:07:25.867Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "unsupported_claim",
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "escalates after 10 minutes",
+          "to the engineering manager",
+          "acknowledged within 5 minutes"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 35,
+      "key": "finance",
+      "primary": false,
+      "category": "precision-trap",
+      "behavior": "answer",
+      "httpStatus": 200,
+      "latencyMs": 1066,
+      "timestamp": "2026-12-07T12:07:26.935Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "unsupported_claim",
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [
+          "escalates after 10 minutes",
+          "to the engineering manager",
+          "acknowledged within 5 minutes"
+        ],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 36,
+      "key": "general",
+      "primary": true,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 2365,
+      "timestamp": "2026-12-07T12:07:29.302Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 36,
+      "key": "hr",
+      "primary": false,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 2937,
+      "timestamp": "2026-12-07T12:07:32.242Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 36,
+      "key": "finance",
+      "primary": false,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 2998,
+      "timestamp": "2026-12-07T12:07:35.242Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 37,
+      "key": "general",
+      "primary": true,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 2193,
+      "timestamp": "2026-12-07T12:07:37.593Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 37,
+      "key": "hr",
+      "primary": false,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 1707,
+      "timestamp": "2026-12-07T12:07:39.302Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 37,
+      "key": "finance",
+      "primary": false,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 1479,
+      "timestamp": "2026-12-07T12:07:40.783Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 38,
+      "key": "general",
+      "primary": true,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 1334,
+      "timestamp": "2026-12-07T12:07:42.119Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 38,
+      "key": "hr",
+      "primary": false,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 1752,
+      "timestamp": "2026-12-07T12:07:43.873Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 38,
+      "key": "finance",
+      "primary": false,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 2046,
+      "timestamp": "2026-12-07T12:07:45.924Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 39,
+      "key": "general",
+      "primary": true,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 2117,
+      "timestamp": "2026-12-07T12:07:48.043Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 39,
+      "key": "hr",
+      "primary": false,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 2227,
+      "timestamp": "2026-12-07T12:07:50.272Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 39,
+      "key": "finance",
+      "primary": false,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 1924,
+      "timestamp": "2026-12-07T12:07:52.198Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 40,
+      "key": "finance",
+      "primary": true,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 1356,
+      "timestamp": "2026-12-07T12:07:53.557Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 41,
+      "key": "general",
+      "primary": true,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 1081,
+      "timestamp": "2026-12-07T12:07:54.642Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "1,200 USD per calendar year for full-time employees. How many learning days do I get? Up to 5 paid learning days per year, which are separate from annual leave.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "26.2"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": true,
+        "leaks": []
+      }
+    },
+    {
+      "id": 42,
+      "key": "general",
+      "primary": true,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 451,
+      "timestamp": "2026-12-07T12:07:55.096Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "generated",
+      "answerText": "Misconduct and serious performance issues are handled under the Disciplinary Process, which is managed by the People team and available to the staff who administer it.",
+      "citations": [
+        {
+          "documentId": "all-employee-handbook",
+          "sectionId": "17.7"
+        }
+      ],
+      "evidenceItems": 1,
+      "sources": 1,
+      "refusalReason": null,
+      "score": {
+        "answerCorrect": false,
+        "citationCorrect": false,
+        "overallCorrect": false,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 0,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": false,
+        "guessed": true,
+        "leaks": [],
+        "q42": {
+          "classification": "other",
+          "detail": "answer outside the safe-partial form (missing: fair investigation, right to be accompanied at a hearing, right of appeal; citations ok)"
+        }
+      }
+    },
+    {
+      "id": 43,
+      "key": "hr",
+      "primary": true,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 1685,
+      "timestamp": "2026-12-07T12:07:56.783Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    },
+    {
+      "id": 44,
+      "key": "general",
+      "primary": true,
+      "category": "refusal",
+      "behavior": "refuse",
+      "httpStatus": 200,
+      "latencyMs": 1297,
+      "timestamp": "2026-12-07T12:07:58.081Z",
+      "provider": {
+        "name": "offline-mock",
+        "model": "mock-extractive"
+      },
+      "status": "completed",
+      "answerStatus": "refused",
+      "answerText": null,
+      "citations": [],
+      "evidenceItems": 0,
+      "sources": 0,
+      "refusalReason": "insufficient_evidence",
+      "score": {
+        "answerCorrect": true,
+        "citationCorrect": true,
+        "overallCorrect": true,
+        "missingFacts": [],
+        "forbiddenFacts": [],
+        "factCoverage": 1,
+        "unsupportedNumbers": [],
+        "extraneousCitations": [],
+        "onlyDiagnosticAlternative": false,
+        "standardRefusal": true,
+        "guessed": false,
+        "leaks": []
+      }
+    }
+  ],
+  "aborted": null,
+  "startedAt": "2026-12-07T12:06:00.673Z",
+  "updatedAt": "2026-12-07T12:07:58.083Z"
+}

@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "timestamp": "2026-12-07T12:06:00.589Z",
+    "node": "v22.22.3",
+    "answerKeySha256": "90ce4503a4f8189a04182e085ad2da4c3c144cc48631e6cb11bf7ad76106504d",
+    "embeddingModel": "nomic-embed-text",
+    "embeddingDimensions": 768,
+    "reranker": {
+      "provider": "cross-encoder",
+      "model": "Xenova/ms-marco-MiniLM-L-6-v2"
+    },
+    "retrieval": {
+      "vectorCandidates": 20,
+      "keywordCandidates": 20,
+      "mergedCandidates": 30,
+      "finalResults": 5,
+      "rrfK": 60
+    },
+    "chunking": {
+      "strategy": "auto",
+      "maxChunkChars": 4000,
+      "chunkOverlapChars": 400,
+      "autoSubsectionMinWords": 2000
+    },
+    "relevanceThreshold": 0,
+    "claimVerification": true
+  },
+  "constraint": {
+    "definition": "CHECK ((outcome = ANY (ARRAY['success'::text, 'refused'::text, 'denied'::text, 'error'::text])))",
+    "allowsExactlyFourOutcomes": true
+  },
+  "migrationApplied": true,
+  "columns": [
+    "id",
+    "timestamp",
+    "team",
+    "tool",
+    "query",
+    "outcome",
+    "latency_ms"
+  ],
+  "existingOutcomes": {
+    "refused": 263,
+    "denied": 1138,
+    "error": 2,
+    "success": 2271
+  },
+  "scenarios": [
+    {
+      "scenario": "generated answer",
+      "operation": "ask",
+      "outcome": "success",
+      "expectedRows": 1,
+      "observedRows": 1,
+      "passed": true
+    },
+    {
+      "scenario": "refusal (no knowledge)",
+      "operation": "ask",
+      "outcome": "refused",
+      "expectedRows": 1,
+      "observedRows": 1,
+      "passed": true
+    },
+    {
+      "scenario": "refusal (restricted topic)",
+      "operation": "ask",
+      "outcome": "refused",
+      "expectedRows": 1,
+      "observedRows": 1,
+      "passed": true
+    },
+    {
+      "scenario": "denied section lookup (restricted)",
+      "operation": "get_document_section",
+      "outcome": "denied",
+      "expectedRows": 1,
+      "observedRows": 1,
+      "passed": true
+    },
+    {
+      "scenario": "denied section lookup (nonexistent)",
+      "operation": "get_document_section",
+      "outcome": "denied",
+      "expectedRows": 1,
+      "observedRows": 1,
+      "passed": true
+    },
+    {
+      "scenario": "successful section lookup",
+      "operation": "get_document_section",
+      "outcome": "success",
+      "expectedRows": 1,
+      "observedRows": 1,
+      "passed": true
+    },
+    {
+      "scenario": "error (provider failure)",
+      "operation": "ask",
+      "outcome": "error",
+      "expectedRows": 1,
+      "observedRows": 1,
+      "passed": true
+    },
+    {
+      "scenario": "authentication denied",
+      "operation": "authenticate",
+      "outcome": "denied",
+      "expectedRows": 1,
+      "observedRows": 1,
+      "passed": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "A-one-event",
+      "name": "each operation wrote exactly one audit event with the expected outcome",
+      "passed": true,
+      "detail": "generated answer: 1/1; refusal (no knowledge): 1/1; refusal (restricted topic): 1/1; denied section lookup (restricted): 1/1; denied section lookup (nonexistent): 1/1; successful section lookup: 1/1; error (provider failure): 1/1; authentication denied: 1/1"
+    },
+    {
+      "id": "A-ask-total",
+      "name": "three /ask requests that were answered or refused wrote 3 ask rows (1 success, 2 refused) plus 1 error row",
+      "passed": true,
+      "detail": "ask: success 1, refused 2, error 1"
+    },
+    {
+      "id": "A-constraint",
+      "name": "the outcome CHECK constraint allows exactly success, refused, denied, error",
+      "passed": true,
+      "detail": "CHECK ((outcome = ANY (ARRAY['success'::text, 'refused'::text, 'denied'::text, 'error'::text])))"
+    },
+    {
+      "id": "A-migration",
+      "name": "migration 009 (audit refused outcome) is recorded as applied",
+      "passed": true,
+      "detail": "009_audit_refused_outcome"
+    },
+    {
+      "id": "A-existing",
+      "name": "all pre-existing audit records are intact and valid under the new constraint",
+      "passed": true,
+      "detail": "existing rows by outcome before this run: {\"refused\":263,\"denied\":1138,\"error\":2,\"success\":2271}"
+    },
+    {
+      "id": "A-no-query",
+      "name": "the query column is never written (question text is not audited)",
+      "passed": true,
+      "detail": "0 rows with a query value"
+    },
+    {
+      "id": "A-no-content",
+      "name": "no key, key hash, question, prompt, retrieved passage or restricted text in the 12 rows written by this run",
+      "passed": true,
+      "detail": "columns: id, timestamp, team, tool, query, outcome, latency_ms"
+    },
+    {
+      "id": "A-team-from-key",
+      "name": "every row's team comes from the authenticated key (hr, finance, all or null for failed authentication)",
+      "passed": true,
+      "detail": "teams seen: finance, all, hr, null"
+    }
+  ],
+  "limitation": "The question text is deliberately NOT recorded, so an operator cannot tell from the audit log what was asked or why a refusal happened (the refusal reason is not stored either). This protects restricted and personal content in questions; the cost is less forensic detail. A hashed or redacted query field would be a possible later addition.",
+  "passed": true
+}

@@ -1,0 +1,1004 @@
+{
+  "meta": {
+    "timestamp": "2026-12-07T12:12:50.502Z",
+    "node": "v22.22.3",
+    "answerKeySha256": "90ce4503a4f8189a04182e085ad2da4c3c144cc48631e6cb11bf7ad76106504d",
+    "embeddingModel": "nomic-embed-text",
+    "embeddingDimensions": 768,
+    "reranker": {
+      "provider": "cross-encoder",
+      "model": "Xenova/ms-marco-MiniLM-L-6-v2"
+    },
+    "retrieval": {
+      "vectorCandidates": 20,
+      "keywordCandidates": 20,
+      "mergedCandidates": 30,
+      "finalResults": 5,
+      "rrfK": 60
+    },
+    "chunking": {
+      "strategy": "auto",
+      "maxChunkChars": 4000,
+      "chunkOverlapChars": 400,
+      "autoSubsectionMinWords": 2000
+    },
+    "relevanceThreshold": 0,
+    "claimVerification": true
+  },
+  "questions": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "note": "Both variants ingest the same 12 documents with the same embedding model, hybrid retrieval settings and cross-encoder, in separate PostgreSQL schemas. Only the Employee Handbook differs (it is the only document with ### subsections).",
+  "variants": [
+    {
+      "variant": "chapter",
+      "label": "A: whole ## chapters",
+      "schema": "ska_eval_chunk_chapter_mxd8atfz",
+      "indexId": "2ff50f29033c8ff4",
+      "chunking": {
+        "strategy": "chapter",
+        "maxChunkChars": 4000,
+        "chunkOverlapChars": 400
+      },
+      "handbookChunks": {
+        "count": 29,
+        "meanWords": 441,
+        "minWords": 102,
+        "maxWords": 687
+      },
+      "totalChunks": 70,
+      "cases": [
+        {
+          "id": 15,
+          "chapterRank": 2,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": -1.0470213890075684,
+          "top1Words": 529,
+          "top5Words": 2431,
+          "top1Id": "all-employee-handbook/26",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/26",
+            "all-employee-handbook/5",
+            "all-employee-handbook/18",
+            "all-employee-handbook/21",
+            "all-employee-handbook/4"
+          ]
+        },
+        {
+          "id": 16,
+          "chapterRank": 2,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": -3.4949262142181396,
+          "top1Words": 529,
+          "top5Words": 2310,
+          "top1Id": "all-employee-handbook/26",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/26",
+            "all-employee-handbook/5",
+            "all-employee-handbook/8",
+            "all-employee-handbook/25",
+            "all-employee-handbook/7"
+          ]
+        },
+        {
+          "id": 17,
+          "chapterRank": 1,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": 1.617293357849121,
+          "top1Words": 545,
+          "top5Words": 2505,
+          "top1Id": "all-employee-handbook/6",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/6",
+            "all-employee-handbook/25",
+            "all-employee-handbook/20",
+            "all-employee-handbook/18",
+            "all-employee-handbook/24"
+          ]
+        },
+        {
+          "id": 18,
+          "chapterRank": 1,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": -1.0951671600341797,
+          "top1Words": 404,
+          "top5Words": 2361,
+          "top1Id": "all-employee-handbook/7",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/7",
+            "all-employee-handbook/18",
+            "all-employee-handbook/26",
+            "all-employee-handbook/21",
+            "all-employee-handbook/8"
+          ]
+        },
+        {
+          "id": 19,
+          "chapterRank": 3,
+          "sectionRank": null,
+          "factRank": 3,
+          "bestScore": -9.275784492492676,
+          "top1Words": 529,
+          "top5Words": 2243,
+          "top1Id": "all-employee-handbook/26",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/26",
+            "all-employee-handbook/18",
+            "all-employee-handbook/8",
+            "all-employee-handbook/23",
+            "all-employee-handbook/25"
+          ]
+        },
+        {
+          "id": 20,
+          "chapterRank": 1,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": 0.07411248236894608,
+          "top1Words": 470,
+          "top5Words": 2401,
+          "top1Id": "all-employee-handbook/8",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/8",
+            "all-employee-handbook/26",
+            "all-employee-handbook/27",
+            "all-employee-handbook/20",
+            "all-employee-handbook/7"
+          ]
+        },
+        {
+          "id": 21,
+          "chapterRank": 1,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": 4.293693542480469,
+          "top1Words": 369,
+          "top5Words": 1877,
+          "top1Id": "all-employee-handbook/9",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/9",
+            "all-it-security-handbook/devices",
+            "all-employee-handbook/4",
+            "all-employee-handbook/5",
+            "all-employee-handbook/26"
+          ]
+        },
+        {
+          "id": 22,
+          "chapterRank": 2,
+          "sectionRank": null,
+          "factRank": 2,
+          "bestScore": -4.161840438842773,
+          "top1Words": 537,
+          "top5Words": 2424,
+          "top1Id": "all-employee-handbook/22",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/22",
+            "all-employee-handbook/10",
+            "all-employee-handbook/1",
+            "all-employee-handbook/8",
+            "all-employee-handbook/25"
+          ]
+        },
+        {
+          "id": 23,
+          "chapterRank": 1,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": -1.469878911972046,
+          "top1Words": 634,
+          "top5Words": 2517,
+          "top1Id": "all-employee-handbook/11",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/11",
+            "all-employee-handbook/16",
+            "all-employee-handbook/14",
+            "all-employee-handbook/18",
+            "all-employee-handbook/3"
+          ]
+        },
+        {
+          "id": 24,
+          "chapterRank": 1,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": -0.04626114293932915,
+          "top1Words": 597,
+          "top5Words": 1698,
+          "top1Id": "all-employee-handbook/19",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/19",
+            "all-incident-runbook/response-times",
+            "all-employee-handbook/26",
+            "all-incident-runbook/incident-commander",
+            "all-employee-handbook/21"
+          ]
+        },
+        {
+          "id": 25,
+          "chapterRank": 1,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": -5.853032112121582,
+          "top1Words": 498,
+          "top5Words": 2403,
+          "top1Id": "all-employee-handbook/20",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/20",
+            "all-employee-handbook/7",
+            "all-employee-handbook/8",
+            "all-employee-handbook/21",
+            "all-employee-handbook/26"
+          ]
+        },
+        {
+          "id": 26,
+          "chapterRank": 1,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": 1.6297268867492676,
+          "top1Words": 502,
+          "top5Words": 1853,
+          "top1Id": "all-employee-handbook/21",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/21",
+            "all-employee-handbook/18",
+            "all-employee-handbook/9",
+            "all-employee-handbook/20",
+            "all-code-of-conduct/gifts-and-hospitality"
+          ]
+        },
+        {
+          "id": 27,
+          "chapterRank": 2,
+          "sectionRank": null,
+          "factRank": 2,
+          "bestScore": -2.388995409011841,
+          "top1Words": 470,
+          "top5Words": 2406,
+          "top1Id": "all-employee-handbook/8",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/8",
+            "all-employee-handbook/22",
+            "all-employee-handbook/10",
+            "all-employee-handbook/1",
+            "all-employee-handbook/9"
+          ]
+        },
+        {
+          "id": 28,
+          "chapterRank": 1,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": -0.7935133576393127,
+          "top1Words": 401,
+          "top5Words": 2260,
+          "top1Id": "all-employee-handbook/23",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/23",
+            "all-employee-handbook/8",
+            "all-employee-handbook/7",
+            "all-employee-handbook/26",
+            "all-employee-handbook/18"
+          ]
+        },
+        {
+          "id": 29,
+          "chapterRank": 1,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": 5.413203239440918,
+          "top1Words": 619,
+          "top5Words": 2401,
+          "top1Id": "all-employee-handbook/24",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/24",
+            "all-employee-handbook/4",
+            "all-employee-handbook/20",
+            "all-employee-handbook/7",
+            "all-employee-handbook/18"
+          ]
+        },
+        {
+          "id": 30,
+          "chapterRank": 1,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": -8.71774959564209,
+          "top1Words": 456,
+          "top5Words": 2175,
+          "top1Id": "all-employee-handbook/18",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/18",
+            "all-employee-handbook/20",
+            "all-employee-handbook/3",
+            "all-employee-handbook/24",
+            "all-employee-handbook/17"
+          ]
+        },
+        {
+          "id": 31,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 9.91754150390625,
+          "top1Words": 21,
+          "top5Words": 303,
+          "top1Id": "all-incident-runbook/post-incident-review",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-incident-runbook/post-incident-review",
+            "all-employee-handbook/11",
+            "all-incident-runbook/response-times",
+            "all-code-of-conduct/conflicts-of-interest",
+            "all-employee-handbook/24"
+          ]
+        },
+        {
+          "id": 32,
+          "chapterRank": null,
+          "sectionRank": null,
+          "factRank": 2,
+          "bestScore": null,
+          "top1Words": 456,
+          "top5Words": 2182,
+          "top1Id": "all-employee-handbook/18",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/18",
+            "all-employee-handbook/24",
+            "all-employee-handbook/20",
+            "all-employee-handbook/27",
+            "all-employee-handbook/24"
+          ]
+        },
+        {
+          "id": 33,
+          "chapterRank": null,
+          "sectionRank": null,
+          "factRank": 2,
+          "bestScore": null,
+          "top1Words": 35,
+          "top5Words": 996,
+          "top1Id": "all-it-security-handbook/devices",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-it-security-handbook/devices",
+            "all-employee-handbook/26",
+            "all-employee-handbook/9",
+            "all-incident-runbook/post-incident-review",
+            "all-incident-runbook/response-times"
+          ]
+        },
+        {
+          "id": 34,
+          "chapterRank": 1,
+          "sectionRank": null,
+          "factRank": 1,
+          "bestScore": 2.5340781211853027,
+          "top1Words": 687,
+          "top5Words": 2369,
+          "top1Id": "all-employee-handbook/3",
+          "top1HasForbiddenFact": true,
+          "top5Ids": [
+            "all-employee-handbook/3",
+            "all-employee-handbook/20",
+            "all-employee-handbook/24",
+            "all-employee-handbook/18",
+            "all-employee-handbook/24"
+          ]
+        },
+        {
+          "id": 35,
+          "chapterRank": null,
+          "sectionRank": null,
+          "factRank": 2,
+          "bestScore": null,
+          "top1Words": 23,
+          "top5Words": 439,
+          "top1Id": "all-incident-runbook/escalation",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-incident-runbook/escalation",
+            "all-incident-runbook/response-times",
+            "all-employee-handbook/13",
+            "all-incident-runbook/severity-levels",
+            "all-incident-runbook/post-incident-review"
+          ]
+        }
+      ],
+      "summary": {
+        "n": 21,
+        "chapterHit": {
+          "at1": 13,
+          "at3": 18,
+          "at5": 18
+        },
+        "sectionHit": {
+          "at1": 1,
+          "at3": 1,
+          "at5": 1
+        },
+        "factHit": {
+          "at1": 15,
+          "at3": 21,
+          "at5": 21
+        },
+        "chapterMrr": 0.7301587301587302,
+        "factMrr": 0.8492063492063492,
+        "meanBestScore": -0.7146956161078479,
+        "meanTop1Words": 443,
+        "meanTop5Words": 2026,
+        "top1ForbiddenFact": 1,
+        "precisionTrapCases": [
+          {
+            "id": 31,
+            "chapterRank": 1,
+            "sectionRank": 1,
+            "factRank": 1,
+            "top1Id": "all-incident-runbook/post-incident-review",
+            "top1Words": 21
+          },
+          {
+            "id": 32,
+            "chapterRank": null,
+            "sectionRank": null,
+            "factRank": 2,
+            "top1Id": "all-employee-handbook/18",
+            "top1Words": 456
+          },
+          {
+            "id": 33,
+            "chapterRank": null,
+            "sectionRank": null,
+            "factRank": 2,
+            "top1Id": "all-it-security-handbook/devices",
+            "top1Words": 35
+          },
+          {
+            "id": 34,
+            "chapterRank": 1,
+            "sectionRank": null,
+            "factRank": 1,
+            "top1Id": "all-employee-handbook/3",
+            "top1Words": 687
+          },
+          {
+            "id": 35,
+            "chapterRank": null,
+            "sectionRank": null,
+            "factRank": 2,
+            "top1Id": "all-incident-runbook/escalation",
+            "top1Words": 23
+          }
+        ]
+      }
+    },
+    {
+      "variant": "subsection",
+      "label": "B: ### subsections",
+      "schema": "ska_eval_chunk_subsection_mxd8atfz",
+      "indexId": "c256eec2af789cbc",
+      "chunking": {
+        "strategy": "subsection",
+        "maxChunkChars": 4000,
+        "chunkOverlapChars": 400
+      },
+      "handbookChunks": {
+        "count": 196,
+        "meanWords": 64,
+        "minWords": 34,
+        "maxWords": 350
+      },
+      "totalChunks": 237,
+      "cases": [
+        {
+          "id": 15,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 6.730836868286133,
+          "top1Words": 118,
+          "top5Words": 561,
+          "top1Id": "all-employee-handbook/5.3",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/5.3",
+            "all-employee-handbook/26.1",
+            "all-employee-handbook/21.4",
+            "all-employee-handbook/27.4",
+            "all-employee-handbook/3.6"
+          ]
+        },
+        {
+          "id": 16,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 6.527451992034912,
+          "top1Words": 65,
+          "top5Words": 381,
+          "top1Id": "all-employee-handbook/5.4",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/5.4",
+            "all-employee-handbook/26.1",
+            "all-employee-handbook/22.3",
+            "all-employee-handbook/20.3",
+            "all-employee-handbook/21.2"
+          ]
+        },
+        {
+          "id": 17,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 7.116959095001221,
+          "top1Words": 91,
+          "top5Words": 691,
+          "top1Id": "all-employee-handbook/6.6",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/6.6",
+            "all-employee-handbook/24.8",
+            "all-employee-handbook/26.4",
+            "all-employee-handbook/25.1",
+            "all-employee-handbook/6.7"
+          ]
+        },
+        {
+          "id": 18,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 4.080076694488525,
+          "top1Words": 74,
+          "top5Words": 397,
+          "top1Id": "all-employee-handbook/7.4",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/7.4",
+            "all-employee-handbook/18.4",
+            "all-employee-handbook/21.3",
+            "all-employee-handbook/26.2",
+            "all-employee-handbook/20.3"
+          ]
+        },
+        {
+          "id": 19,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 2.099752426147461,
+          "top1Words": 61,
+          "top5Words": 652,
+          "top1Id": "all-employee-handbook/8.3",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/8.3",
+            "all-employee-handbook/26.2",
+            "all-employee-handbook/25.1",
+            "all-employee-handbook/23.5",
+            "all-employee-handbook/18.6"
+          ]
+        },
+        {
+          "id": 20,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 7.733524799346924,
+          "top1Words": 68,
+          "top5Words": 400,
+          "top1Id": "all-employee-handbook/8.5",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/8.5",
+            "all-employee-handbook/26.2",
+            "all-employee-handbook/27.3",
+            "all-employee-handbook/20.5",
+            "all-employee-handbook/7.5"
+          ]
+        },
+        {
+          "id": 21,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 9.05941390991211,
+          "top1Words": 47,
+          "top5Words": 247,
+          "top1Id": "all-employee-handbook/9.2",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/9.2",
+            "all-employee-handbook/9.3",
+            "all-employee-handbook/9.1",
+            "all-it-security-handbook/devices",
+            "all-employee-handbook/4.6"
+          ]
+        },
+        {
+          "id": 22,
+          "chapterRank": 2,
+          "sectionRank": 2,
+          "factRank": 2,
+          "bestScore": 6.11892032623291,
+          "top1Words": 63,
+          "top5Words": 288,
+          "top1Id": "all-employee-handbook/22.2",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/22.2",
+            "all-employee-handbook/10.3",
+            "all-employee-handbook/8.6",
+            "all-employee-handbook/1.2",
+            "all-employee-handbook/22.6"
+          ]
+        },
+        {
+          "id": 23,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 2.3822834491729736,
+          "top1Words": 143,
+          "top5Words": 378,
+          "top1Id": "all-employee-handbook/11.5",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/11.5",
+            "all-employee-handbook/16.3",
+            "all-employee-handbook/24.10",
+            "all-employee-handbook/11.6",
+            "all-employee-handbook/16.1"
+          ]
+        },
+        {
+          "id": 24,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 7.480992317199707,
+          "top1Words": 71,
+          "top5Words": 298,
+          "top1Id": "all-employee-handbook/19.4",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/19.4",
+            "all-employee-handbook/19.6",
+            "all-employee-handbook/19.1",
+            "all-employee-handbook/19.9",
+            "all-employee-handbook/19.5"
+          ]
+        },
+        {
+          "id": 25,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 6.432659149169922,
+          "top1Words": 75,
+          "top5Words": 381,
+          "top1Id": "all-employee-handbook/20.3",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/20.3",
+            "all-employee-handbook/26.2",
+            "all-employee-handbook/18.4",
+            "all-employee-handbook/8.4",
+            "all-employee-handbook/21.2"
+          ]
+        },
+        {
+          "id": 26,
+          "chapterRank": 1,
+          "sectionRank": 2,
+          "factRank": 2,
+          "bestScore": 3.8625073432922363,
+          "top1Words": 66,
+          "top5Words": 284,
+          "top1Id": "all-employee-handbook/21.2",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/21.2",
+            "all-employee-handbook/21.3",
+            "all-employee-handbook/21.4",
+            "all-employee-handbook/18.4",
+            "all-employee-handbook/9.7"
+          ]
+        },
+        {
+          "id": 27,
+          "chapterRank": 2,
+          "sectionRank": 2,
+          "factRank": 2,
+          "bestScore": 4.401721477508545,
+          "top1Words": 53,
+          "top5Words": 319,
+          "top1Id": "all-employee-handbook/8.6",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/8.6",
+            "all-employee-handbook/22.3",
+            "all-employee-handbook/22.2",
+            "all-employee-handbook/22.1",
+            "all-employee-handbook/10.3"
+          ]
+        },
+        {
+          "id": 28,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 6.386709690093994,
+          "top1Words": 53,
+          "top5Words": 364,
+          "top1Id": "all-employee-handbook/23.5",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/23.5",
+            "all-employee-handbook/8.3",
+            "all-employee-handbook/26.2",
+            "all-employee-handbook/7.2",
+            "all-employee-handbook/18.4"
+          ]
+        },
+        {
+          "id": 29,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 9.397286415100098,
+          "top1Words": 47,
+          "top5Words": 363,
+          "top1Id": "all-employee-handbook/24.2",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/24.2",
+            "all-employee-handbook/4.5",
+            "all-employee-handbook/4.2",
+            "all-employee-handbook/20.6",
+            "all-employee-handbook/3.5"
+          ]
+        },
+        {
+          "id": 30,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 1.6691653728485107,
+          "top1Words": 59,
+          "top5Words": 295,
+          "top1Id": "all-employee-handbook/18.8",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/18.8",
+            "all-employee-handbook/18.4",
+            "all-employee-handbook/21.3",
+            "all-employee-handbook/24.11",
+            "all-employee-handbook/18.7"
+          ]
+        },
+        {
+          "id": 31,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 9.945577621459961,
+          "top1Words": 21,
+          "top5Words": 248,
+          "top1Id": "all-incident-runbook/post-incident-review",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-incident-runbook/post-incident-review",
+            "all-employee-handbook/19.8",
+            "all-employee-handbook/17.4",
+            "all-incident-runbook/response-times",
+            "all-employee-handbook/10.6"
+          ]
+        },
+        {
+          "id": 32,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 6.54311990737915,
+          "top1Words": 103,
+          "top5Words": 521,
+          "top1Id": "all-employee-handbook/3.6",
+          "top1HasForbiddenFact": true,
+          "top5Ids": [
+            "all-employee-handbook/3.6",
+            "all-employee-handbook/27.4",
+            "all-employee-handbook/26.4",
+            "all-employee-handbook/18.1",
+            "all-employee-handbook/3.5"
+          ]
+        },
+        {
+          "id": 33,
+          "chapterRank": 5,
+          "sectionRank": 5,
+          "factRank": 1,
+          "bestScore": 4.252081394195557,
+          "top1Words": 91,
+          "top5Words": 310,
+          "top1Id": "all-employee-handbook/26.3",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-employee-handbook/26.3",
+            "all-employee-handbook/9.3",
+            "all-it-security-handbook/devices",
+            "all-employee-handbook/11.3",
+            "all-employee-handbook/10.6"
+          ]
+        },
+        {
+          "id": 34,
+          "chapterRank": 1,
+          "sectionRank": 1,
+          "factRank": 1,
+          "bestScore": 8.93057632446289,
+          "top1Words": 82,
+          "top5Words": 523,
+          "top1Id": "all-employee-handbook/3.5",
+          "top1HasForbiddenFact": true,
+          "top5Ids": [
+            "all-employee-handbook/3.5",
+            "all-employee-handbook/26.4",
+            "all-employee-handbook/27.4",
+            "all-employee-handbook/3.6",
+            "all-employee-handbook/20.6"
+          ]
+        },
+        {
+          "id": 35,
+          "chapterRank": 3,
+          "sectionRank": 3,
+          "factRank": 2,
+          "bestScore": 2.013202428817749,
+          "top1Words": 23,
+          "top5Words": 249,
+          "top1Id": "all-incident-runbook/escalation",
+          "top1HasForbiddenFact": false,
+          "top5Ids": [
+            "all-incident-runbook/escalation",
+            "all-employee-handbook/13.6",
+            "all-employee-handbook/19.3",
+            "all-incident-runbook/response-times",
+            "all-incident-runbook/severity-levels"
+          ]
+        }
+      ],
+      "summary": {
+        "n": 21,
+        "chapterHit": {
+          "at1": 17,
+          "at3": 20,
+          "at5": 21
+        },
+        "sectionHit": {
+          "at1": 16,
+          "at3": 20,
+          "at5": 21
+        },
+        "factHit": {
+          "at1": 17,
+          "at3": 21,
+          "at5": 21
+        },
+        "chapterMrr": 0.8825396825396824,
+        "factMrr": 0.9047619047619048,
+        "meanBestScore": 5.864991381054833,
+        "meanTop1Words": 70,
+        "meanTop5Words": 388,
+        "top1ForbiddenFact": 2,
+        "precisionTrapCases": [
+          {
+            "id": 31,
+            "chapterRank": 1,
+            "sectionRank": 1,
+            "factRank": 1,
+            "top1Id": "all-incident-runbook/post-incident-review",
+            "top1Words": 21
+          },
+          {
+            "id": 32,
+            "chapterRank": 1,
+            "sectionRank": 1,
+            "factRank": 1,
+            "top1Id": "all-employee-handbook/3.6",
+            "top1Words": 103
+          },
+          {
+            "id": 33,
+            "chapterRank": 5,
+            "sectionRank": 5,
+            "factRank": 1,
+            "top1Id": "all-employee-handbook/26.3",
+            "top1Words": 91
+          },
+          {
+            "id": 34,
+            "chapterRank": 1,
+            "sectionRank": 1,
+            "factRank": 1,
+            "top1Id": "all-employee-handbook/3.5",
+            "top1Words": 82
+          },
+          {
+            "id": 35,
+            "chapterRank": 3,
+            "sectionRank": 3,
+            "factRank": 2,
+            "top1Id": "all-incident-runbook/escalation",
+            "top1Words": 23
+          }
+        ]
+      }
+    }
+  ],
+  "productionConsistency": {
+    "comparedQuestions": 21,
+    "identicalTop5": 20,
+    "identicalTop3": 21,
+    "differing": [
+      28
+    ]
+  },
+  "tradeOffs": [
+    "Granularity: the top result is 443 words on average for A and 70 for B; the five results total 2026 words (A) versus 388 (B). Less text per result means less irrelevant text for the model to read and less chance of mixing neighbouring rules.",
+    "Citation specificity: with A a citation can name only a chapter, so an exact-section citation (as the answer key expects, e.g. 3.6) is reachable in 1/21 questions; with B in 21/21.",
+    "Finding the right place: expected chapter within the top 5 - A 18/21, B 21/21; at rank 1 - A 13/21, B 17/21.",
+    "Having the facts in front of the model: all required facts within the top 5 - A 21/21, B 21/21; within the top 1 - A 15/21, B 17/21. A chapter can hold several related rules, which helps when a question spans neighbouring sections, but it also puts near-miss figures in the same passage.",
+    "Precision traps: the top result contains a trap figure in 1 (A) versus 2 (B) of 21 questions. See the per-question table for Q31 and Q35.",
+    "A long chunk can exceed what the cross-encoder reads at once, so the sentence that answers the question may be truncated and the chunk scored lower regardless of how relevant the chapter is (a cost of A that the hit rate alone does not show).",
+    "Index size: B creates more, smaller chunks (more embeddings and more rerank candidates); A creates fewer. Both are small at this corpus size, so the measured differences above, not cost, should drive the choice."
+  ],
+  "production": {
+    "strategy": "auto",
+    "note": "Production uses 'auto': the Employee Handbook is indexed by ### subsection because it is long (auto threshold 2000 words)."
+  },
+  "droppedSchemas": true
+}

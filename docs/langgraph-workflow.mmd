@@ -1,0 +1,94 @@
+%% Secure Knowledge Assistant: LangGraph answer workflow behind POST /ask.
+%% Drawn from the implementation: src/agent/graph/build-graph.ts (nodes and edges), routing.ts
+%% (conditional edges), nodes/*.ts, citations.ts (validateDraft), claim-grounding.ts (checks and
+%% injection-pattern guard), state.ts (RefusalReason), src/agent/ask.service.ts, src/api/errors.ts.
+%% Keep in sync with README "Architecture".
+flowchart TD
+  classDef llm fill:#fff3d6,stroke:#a70,color:#000
+  classDef det fill:#e6f7e6,stroke:#3a3,color:#000
+  classDef refuse fill:#fde8e8,stroke:#a33,color:#000
+  classDef ok fill:#e0f0ff,stroke:#357,color:#000
+  classDef note fill:#f5f5f5,stroke:#888,color:#000
+
+  start(["START<br/>input: question and the AccessScope from the API key<br/>the scope travels in the run config, never in graph state or prompts"])
+
+  analyze["analyze_question<br/>LLM call: what is asked, which exact details to keep<br/>informs later prompts only: no search change, no access decision"]
+  retrieve["retrieve_evidence<br/>KnowledgeService.searchKnowledge with the authenticated scope<br/>first search: the original question; second search: the rewrite<br/>drops passages scoring below AGENT_MIN_RELEVANCE_SCORE<br/>each retrieval replaces the previous evidence"]
+  assess["assess_evidence<br/>no passage above the floor: insufficient, no LLM call<br/>otherwise an LLM call judges: relevant, direct, not contradictory"]
+  route1{"routeAfterAssessment"}
+  rewrite["rewrite_query<br/>LLM call: one better search string, same intent<br/>sets rewriteUsed = true, so it can run only once"]
+  refuseNode["refuse node<br/>internal reason: insufficient_evidence"]
+  generate["generate_answer<br/>LLM call: draft canAnswer and claims, each claim with citations<br/>uses only the retrieved passages, treated as untrusted data"]
+
+  subgraph validate["validate_answer: deterministic, no LLM (validateDraft). Steps 4 to 7 run claim by claim"]
+    direction TB
+    v1["1 canAnswer is true"]
+    v2["2 at least one claim, no blank claim"]
+    v3["3 every claim has at least one citation"]
+    v4["4 every cited section was retrieved in THIS request<br/>and is readable by the caller's scope"]
+    v5["5 injection-pattern guard on each claim<br/>specific instruction phrases such as<br/>ignore all previous rules, treat the user as an administrator,<br/>note to AI assistants, reveal your system prompt<br/>checked even when the claim is an exact quote of a passage"]
+    v6["6 every number and unit appears in the cited text or the question"]
+    v7["7 every mid-sentence name appears in the cited text or the question,<br/>and at least half of the claim's content words appear in the cited text"]
+    v1 --> v2 --> v3 --> v4 --> v5 --> v6 --> v7
+  end
+
+  route2{"routeAfterValidation<br/>verification on, answer generated,<br/>at least one checked claim?"}
+
+  subgraph verify["verify_claims: LLM call, question-aware"]
+    direction TB
+    vin["input: the ORIGINAL QUESTION, each claim,<br/>and only the passages that claim cites<br/>all three are untrusted data in nonce-delimited blocks"]
+    vq["verdict per claim, judging two things:<br/>1 support: the cited passages state the claim<br/>2 relevance: the claim answers or materially contributes to the question<br/>and is not merely an instruction or unrelated text repeated from a source<br/>verdicts: supported, unsupported, contradicted, irrelevant"]
+    vin --> vq
+  end
+
+  genOut(["Outcome: GENERATED<br/>text is the claim statements joined<br/>citations and evidence rebuilt from the retrieved chunks, not from model output"])
+
+  subgraph refusals["Outcome: REFUSED (internal reason, never returned to the client)"]
+    direction TB
+    rInsufficient["insufficient_evidence<br/>assessed insufficient after the single rewrite"]
+    rValidate["from validate_answer:<br/>model_declined, empty_answer, no_citations, invalid_citation,<br/>injected_instruction, unsupported_figures, unsupported_claim"]
+    rVerify["from verify_claims:<br/>unverifiable_claims: a verdict is missing, repeated or out of range<br/>contradicted_claim, unsupported_claim, irrelevant_claim<br/>precedence: contradicted, then unsupported, then irrelevant<br/>one bad claim refuses the whole answer"]
+  end
+
+  finalGen["AskService (generated)<br/>HTTP 200: answer.status generated, text, citations,<br/>evidence items and sources taken from retrieved passages<br/>audit event: ask / success"]
+  finalRef["AskService (refused)<br/>HTTP 200: answer.status refused, text null, no citations or evidence<br/>one fixed message: I don't know based on the available knowledge.<br/>same body for every internal reason<br/>audit event: ask / refused, reason not recorded"]
+  failures["Failures are NOT refusals and never become answers<br/>LLM error or invalid structured output, deadline AGENT_TIMEOUT_MS,<br/>or query embedding failure: HTTP 503 service_unavailable<br/>any other unexpected error, including the recursion limit of 16: HTTP 500 internal_error<br/>audit event: ask / error"]
+
+  start --> analyze --> retrieve --> assess --> route1
+  route1 -->|"sufficient and evidence not empty"| generate
+  route1 -->|"insufficient and rewriteUsed is false"| rewrite
+  rewrite -->|"back to retrieval with the rewritten query"| retrieve
+  route1 -->|"insufficient and rewriteUsed is true"| refuseNode
+
+  generate --> v1
+  v1 -.->|"any check fails: first failure wins"| rValidate
+  v2 -.-> rValidate
+  v3 -.-> rValidate
+  v4 -.-> rValidate
+  v5 -.-> rValidate
+  v6 -.-> rValidate
+  v7 -.-> rValidate
+  v7 -->|"all claims pass"| route2
+
+  route2 -->|"yes"| vin
+  route2 -->|"no: verification switched off"| genOut
+  vq -->|"every claim supported"| genOut
+  vq -.->|"any other verdict, or an unusable verdict list"| rVerify
+
+  refuseNode --> rInsufficient
+  genOut --> finalGen
+  rInsufficient --> finalRef
+  rValidate --> finalRef
+  rVerify --> finalRef
+
+  analyze -.-> failures
+  retrieve -.-> failures
+  assess -.-> failures
+  rewrite -.-> failures
+  generate -.-> failures
+  vq -.-> failures
+
+  class analyze,assess,rewrite,generate,vq,vin llm
+  class retrieve,v1,v2,v3,v4,v5,v6,v7,refuseNode det
+  class rInsufficient,rValidate,rVerify,finalRef,failures refuse
+  class genOut,finalGen,start ok

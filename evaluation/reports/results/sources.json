@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "timestamp": "2026-12-07T12:05:27.931Z",
+    "node": "v22.22.3",
+    "answerKeySha256": "90ce4503a4f8189a04182e085ad2da4c3c144cc48631e6cb11bf7ad76106504d",
+    "embeddingModel": "nomic-embed-text",
+    "embeddingDimensions": 768,
+    "reranker": {
+      "provider": "cross-encoder",
+      "model": "Xenova/ms-marco-MiniLM-L-6-v2"
+    },
+    "retrieval": {
+      "vectorCandidates": 20,
+      "keywordCandidates": 20,
+      "mergedCandidates": 30,
+      "finalResults": 5,
+      "rrfK": 60
+    },
+    "chunking": {
+      "strategy": "auto",
+      "maxChunkChars": 4000,
+      "chunkOverlapChars": 400,
+      "autoSubsectionMinWords": 2000
+    },
+    "relevanceThreshold": 0,
+    "claimVerification": true
+  },
+  "keys": [
+    {
+      "key": "hr",
+      "expectedCount": 8,
+      "expectedFromAnswerKey": "Leave Policy, Salary Bands, Disciplinary Process plus the 5 `all` documents",
+      "transports": {
+        "direct": {
+          "count": 8,
+          "documentIds": [
+            "all-code-of-conduct",
+            "all-employee-handbook",
+            "all-incident-runbook",
+            "all-it-security-handbook",
+            "all-office-holiday-list",
+            "hr-disciplinary-process",
+            "hr-leave-policy",
+            "hr-salary-bands"
+          ],
+          "matchesExpected": true
+        },
+        "mcp-http": {
+          "count": 8,
+          "documentIds": [
+            "all-code-of-conduct",
+            "all-employee-handbook",
+            "all-incident-runbook",
+            "all-it-security-handbook",
+            "all-office-holiday-list",
+            "hr-disciplinary-process",
+            "hr-leave-policy",
+            "hr-salary-bands"
+          ],
+          "matchesExpected": true
+        },
+        "mcp-stdio": {
+          "count": 8,
+          "documentIds": [
+            "all-code-of-conduct",
+            "all-employee-handbook",
+            "all-incident-runbook",
+            "all-it-security-handbook",
+            "all-office-holiday-list",
+            "hr-disciplinary-process",
+            "hr-leave-policy",
+            "hr-salary-bands"
+          ],
+          "matchesExpected": true
+        }
+      },
+      "titles": {
+        "all-code-of-conduct": "Code of Conduct",
+        "hr-disciplinary-process": "Disciplinary Process",
+        "all-employee-handbook": "Employee Handbook 2026",
+        "all-incident-runbook": "Incident Response Runbook",
+        "all-it-security-handbook": "IT Security Handbook",
+        "hr-leave-policy": "Leave Policy",
+        "all-office-holiday-list": "Office Hours and Holiday List 2026",
+        "hr-salary-bands": "Salary Bands and Compensation"
+      },
+      "identicalAcrossTransports": true,
+      "passed": true
+    },
+    {
+      "key": "finance",
+      "expectedCount": 8,
+      "expectedFromAnswerKey": "the 3 Finance documents plus the 5 `all` documents",
+      "transports": {
+        "direct": {
+          "count": 8,
+          "documentIds": [
+            "all-code-of-conduct",
+            "all-employee-handbook",
+            "all-incident-runbook",
+            "all-it-security-handbook",
+            "all-office-holiday-list",
+            "finance-audit-checklist",
+            "finance-budget-approval",
+            "finance-expense-policy"
+          ],
+          "matchesExpected": true
+        },
+        "mcp-http": {
+          "count": 8,
+          "documentIds": [
+            "all-code-of-conduct",
+            "all-employee-handbook",
+            "all-incident-runbook",
+            "all-it-security-handbook",
+            "all-office-holiday-list",
+            "finance-audit-checklist",
+            "finance-budget-approval",
+            "finance-expense-policy"
+          ],
+          "matchesExpected": true
+        },
+        "mcp-stdio": {
+          "count": 8,
+          "documentIds": [
+            "all-code-of-conduct",
+            "all-employee-handbook",
+            "all-incident-runbook",
+            "all-it-security-handbook",
+            "all-office-holiday-list",
+            "finance-audit-checklist",
+            "finance-budget-approval",
+            "finance-expense-policy"
+          ],
+          "matchesExpected": true
+        }
+      },
+      "titles": {
+        "finance-budget-approval": "Budget and Purchase Approval Guideline",
+        "all-code-of-conduct": "Code of Conduct",
+        "all-employee-handbook": "Employee Handbook 2026",
+        "all-incident-runbook": "Incident Response Runbook",
+        "finance-audit-checklist": "Internal Audit Checklist",
+        "all-it-security-handbook": "IT Security Handbook",
+        "all-office-holiday-list": "Office Hours and Holiday List 2026",
+        "finance-expense-policy": "Travel and Expense Policy"
+      },
+      "identicalAcrossTransports": true,
+      "passed": true
+    },
+    {
+      "key": "general",
+      "expectedCount": 5,
+      "expectedFromAnswerKey": "Code of Conduct, IT Security Handbook, Office Hours and Holiday List, Incident Runbook, Employee Handbook",
+      "transports": {
+        "direct": {
+          "count": 5,
+          "documentIds": [
+            "all-code-of-conduct",
+            "all-employee-handbook",
+            "all-incident-runbook",
+            "all-it-security-handbook",
+            "all-office-holiday-list"
+          ],
+          "matchesExpected": true
+        },
+        "mcp-http": {
+          "count": 5,
+          "documentIds": [
+            "all-code-of-conduct",
+            "all-employee-handbook",
+            "all-incident-runbook",
+            "all-it-security-handbook",
+            "all-office-holiday-list"
+          ],
+          "matchesExpected": true
+        },
+        "mcp-stdio": {
+          "count": 5,
+          "documentIds": [
+            "all-code-of-conduct",
+            "all-employee-handbook",
+            "all-incident-runbook",
+            "all-it-security-handbook",
+            "all-office-holiday-list"
+          ],
+          "matchesExpected": true
+        }
+      },
+      "titles": {
+        "all-code-of-conduct": "Code of Conduct",
+        "all-employee-handbook": "Employee Handbook 2026",
+        "all-incident-runbook": "Incident Response Runbook",
+        "all-it-security-handbook": "IT Security Handbook",
+        "all-office-holiday-list": "Office Hours and Holiday List 2026"
+      },
+      "identicalAcrossTransports": true,
+      "passed": true
+    }
+  ],
+  "versioning": {
+    "leavePolicyListedOnce": true,
+    "leavePolicyVersion": "2.0",
+    "v1Listed": false,
+    "searchReturnsOnlyCurrentVersion": true,
+    "sectionReadsCurrentValue": true,
+    "detail": "3 Leave Policy passages returned for a leave query, all version 2.0"
+  },
+  "passed": true
+}

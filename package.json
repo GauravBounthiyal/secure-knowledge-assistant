@@ -1,0 +1,63 @@
+{
+  "name": "secure-knowledge-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Secure Knowledge Assistant: modular monolith exposing an MCP server and a REST API over a shared knowledge service.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "ingest": "tsx --env-file-if-exists=.env src/knowledge/ingestion/cli.ts",
+    "embed": "tsx --env-file-if-exists=.env src/knowledge/embeddings/cli.ts",
+    "retrieve": "tsx --env-file-if-exists=.env src/knowledge/retrieval/cli.ts",
+    "mcp": "tsx --env-file-if-exists=.env src/mcp/stdio.ts",
+    "keys:create": "tsx --env-file-if-exists=.env src/auth/cli.ts create",
+    "keys:revoke": "tsx --env-file-if-exists=.env src/auth/cli.ts revoke",
+    "migrate": "node-pg-migrate --migrations-dir src/database/migrations --migrations-table pgmigrations --migration-file-language sql",
+    "migrate:up": "npm run migrate -- up",
+    "migrate:down": "npm run migrate -- down",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "evaluate": "tsx --env-file-if-exists=.env evaluation/cli.ts all",
+    "evaluate:dataset": "tsx --env-file-if-exists=.env evaluation/cli.ts dataset",
+    "evaluate:retrieval": "tsx --env-file-if-exists=.env evaluation/cli.ts retrieval",
+    "evaluate:calibrate": "tsx --env-file-if-exists=.env evaluation/cli.ts calibrate",
+    "evaluate:sources": "tsx --env-file-if-exists=.env evaluation/cli.ts sources",
+    "evaluate:agent": "tsx --env-file-if-exists=.env evaluation/cli.ts agent",
+    "evaluate:agent:live": "tsx --env-file-if-exists=.env evaluation/cli.ts agent --mode live",
+    "evaluate:adversarial": "tsx --env-file-if-exists=.env evaluation/cli.ts adversarial",
+    "evaluate:security": "tsx --env-file-if-exists=.env evaluation/cli.ts security",
+    "evaluate:audit": "tsx --env-file-if-exists=.env evaluation/cli.ts audit",
+    "evaluate:chunking": "tsx --env-file-if-exists=.env evaluation/cli.ts chunking",
+    "evaluate:gates": "tsx --env-file-if-exists=.env evaluation/cli.ts gates",
+    "evaluate:report": "tsx --env-file-if-exists=.env evaluation/cli.ts report"
+  },
+  "dependencies": {
+    "@google/genai": "3.7.0",
+    "@huggingface/transformers": "3.8.1",
+    "@langchain/core": "1.5.2",
+    "@langchain/langgraph": "1.7.7",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "fastify": "5.12.8",
+    "node-pg-migrate": "9.0.1",
+    "pg": "8.23.1",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "tar": "8.1.4",
+    "sharp": "0.35.6"
+  }
+}

@@ -1,0 +1,97 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ska}
+      POSTGRES_DB: ${POSTGRES_DB:-ska}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (copy .env.example)}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      # Bound to localhost only, for local tooling (psql, npm run migrate, integration tests).
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  # One-shot job: applies pending SQL migrations, then exits. The app waits for it.
+  migrate:
+    build: .
+    command: ["npm", "run", "migrate:up"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-ska}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-ska}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build: .
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3000"
+      DATABASE_URL: postgres://${POSTGRES_USER:-ska}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-ska}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-ollama}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-embed-text}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-768}
+      # POST /ask needs an LLM, and the server refuses to start without LLM_MODEL and GEMINI_API_KEY.
+      # Values come from your local .env (git-ignored); nothing secret lives in this file. They are
+      # empty-by-default here (not ":?") so `docker compose up -d db` and the embed tool still work
+      # without them; the app then exits at startup naming the missing variable.
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      LLM_MODEL: ${LLM_MODEL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # Ollama runs on the host; localhost inside the container would not reach it.
+      # macOS/Windows Docker Desktop: host.docker.internal works as-is (Ollama listens on
+      # 127.0.0.1 by default and Docker Desktop forwards to it).
+      # Linux: also start Ollama with OLLAMA_HOST=0.0.0.0 so the Docker bridge can reach it.
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL_DOCKER:-http://host.docker.internal:11434}
+      EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-32}
+      RETRIEVAL_VECTOR_CANDIDATES: ${RETRIEVAL_VECTOR_CANDIDATES:-20}
+      RETRIEVAL_KEYWORD_CANDIDATES: ${RETRIEVAL_KEYWORD_CANDIDATES:-20}
+      RETRIEVAL_MERGED_CANDIDATES: ${RETRIEVAL_MERGED_CANDIDATES:-30}
+      RETRIEVAL_FINAL_RESULTS: ${RETRIEVAL_FINAL_RESULTS:-5}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - models:/app/.cache/models
+    ports:
+      - "${PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # One-shot job: embeds chunks of current document versions that have no embedding yet.
+  #   docker compose --profile tools run --rm embed
+  embed:
+    profiles: ["tools"]
+    build: .
+    command: ["node", "dist/knowledge/embeddings/cli.js"]
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://${POSTGRES_USER:-ska}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-ska}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-ollama}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-embed-text}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-768}
+      EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-32}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL_DOCKER:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
+volumes:
+  pgdata:
+  models:
